@@ -9,7 +9,13 @@ the case format, sources, and how to run and grade a benchmark;
 
 - `cases/<id>/case.json`: the kingdom and metadata.
 - `cases/<id>/key.md`: the answer key.
+- `decisions/<id>/`: captured mid-game decision-point cases (`case.json` with
+  rubric + metadata, `context.json` with exact captured prefix + clean `state`).
+- `decision_bench/`: domain-agnostic trajectory-forking benchmark core (`ir`,
+  `transforms`, `grading`, `providers`) plus the `dominion` archive adapter.
 - `scripts/bench.py`: `check`, `render`, `list`, `sandbox`.
+- `scripts/decision_bench.py`: `inspect`, `capture`, `list`, `show`, `check`,
+  `run`, `compare`.
 - `results/<date>-<name>/`: past runs with analyses and grades.
 - `raw/`: local-only source material (gitignored).
 

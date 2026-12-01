@@ -1,0 +1,294 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-12-01-wv-farrier-vs-torturer",
+  "title": "Turn 4 ($6, 2 Buys): Buy Torturer over 3rd Worker's Village + Farrier",
+  "domain": "dominion",
+  "created_at": "2026-12-01T05:34:35Z",
+  "tags": [
+    "contested-pile",
+    "draw-vs-village",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186587781:75934067799304:302:30",
+    "prompt": "You may buy cards",
+    "kind": "cards",
+    "min": 0,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "buy",
+        "card": "Curse",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Buy Curse",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Buy Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Silver",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Buy Silver",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Gold",
+        "cost": {
+          "coins": 6
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Buy Gold",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Estate",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 4,
+        "label": "Buy Estate",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Duchy",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 5,
+        "label": "Buy Duchy",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Duke",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 6,
+        "label": "Buy Duke",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Replace",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 7,
+        "label": "Buy Replace",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Torturer",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 8,
+        "label": "Buy Torturer",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Worker's Village",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 9,
+        "label": "Buy Worker's Village",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Jack of All Trades",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 10,
+        "label": "Buy Jack of All Trades",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Dame Josephine",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 11,
+        "label": "Buy Dame Josephine",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Enchantress",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 12,
+        "label": "Buy Enchantress",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Innkeeper",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 13,
+        "label": "Buy Innkeeper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Guildmaster",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 14,
+        "label": "Buy Guildmaster",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Farrier",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 15,
+        "label": "Buy Farrier",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Tax",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 16,
+        "label": "Buy Tax",
+        "zone": "pile"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 17,
+        "label": "End Buys"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Buy Torturer"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "Buy Gold",
+          "Buy Guildmaster",
+          "Buy Dame Josephine"
+        ],
+        "tier": "acceptable",
+        "score": 0.5
+      },
+      {
+        "match": [
+          "Buy Worker's Village",
+          "Buy Farrier",
+          "End Buys"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Deck already owns 2 Hasty Worker's Villages and 0 terminal draw (7 Copper, 2 Estate, 1 Enchantress, 2 WV) with 6 WVs still in the pile. Taking a 3rd WV (+ Farrier) over the sole +3 Cards draw/attack (Torturer, with only 1 Tax Debt) on a rare $6 hand leaves the deck starving for draw while conceding Torturer."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186587781",
+    "kingdom": [
+      "Torturer",
+      "Knights",
+      "Worker's Village",
+      "Farrier",
+      "Replace",
+      "Enchantress",
+      "Guildmaster",
+      "Duke",
+      "Innkeeper",
+      "Jack of All Trades"
+    ],
+    "landscapes": [
+      "Tax",
+      "Peaceful Cult",
+      "Hasty"
+    ],
+    "turn": 4,
+    "decision_seq": 15,
+    "source_playbook": {
+      "digest": "898e8386088c0c50ba3582485f800422f531aa7fe878e85fc93ff2f66fbfca53",
+      "path": "/nix/store/qr4czpy54b5zpsl3220wbh2ap6y806dj-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186587781:75934067799304:302:30",
+      "expect": [
+        "Buy Worker's Village"
+      ],
+      "indices": [
+        9
+      ],
+      "why": "Push WV split to 3-1 while 0 Debt, keep Hasty tempo into T5 to absorb P1's Enchantress, and follow with Farrier instead of taking a $5 now and letting P1 equalize WV."
+    },
+    "canonical": "Buy Worker's Village",
+    "rationale": "Push WV split to 3-1 while 0 Debt, keep Hasty tempo into T5 to absorb P1's Enchantress, and follow with Farrier instead of taking a $5 now and letting P1 equalize WV.",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796099622459-05dee38bbc3f0770"
+  }
+}

@@ -1,0 +1,2866 @@
+{
+  "schema": "decision-bench@1",
+  "system": "You play one assigned seat of Dominion. Play to win using only the dominion MCP tools. Follow dominion/play@1: read your observation, then call step with decision and indices (ordered: top first) or name only when nameAny is true. Give expect with each chosen option's label or card, in index order. step answers and waits for your next decision. When there is no decision for you (WAITING), call wait and continue. Results are text: what changed since your last decision, the text of cards new to you, then your next decision. Finish only at GAME OVER. The initial observation includes the full view and official card reference; use cards with names for more text/current costs or log to reread log entries by seq. state shows the whole game again when needed. Do not refresh after a tool already returned the current view. play_treasures plays every Treasure offered in one call. Say why you buy, gain or trash in step's why instead of before the call, and give plan, standing and read with the step after a NOTES line asks for them. Keep playing this seat for the entire game in this conversation. Never print a JSON action in place of calling a tool. The server supplies your secret seat credentials and binds the bridge to this seat; do not override them or create another game. When a tool rejects a request, correct it using the returned error and open decision. Your working directory is the read-only Dominion playbook. Your clock may already be running. Use the supplied opening budget and any pre-fetched card ratings. Answer LOW TIME immediately. A BRIEF from the game's creator supplies the plan. Read its files and run its lookup commands as needed. Do not delegate, resign, or ask a person for help. OPENING BUDGET: aim to submit your first move within 45 seconds of your first decision. Plan before that decision and during other players' turns, while your clock is not running; call wait when no decision is open. If your bank runs out with a decision open, the harness answers it with the least it allows, so never spend your last seconds thinking. A separate analyst is studying the kingdom; its opening plan reaches you beside a later decision. Do not wait for it. Use any opening plans that fit the current hand and budget. Choose your move from the current legal options. Later strategy notes can arrive between decisions. Keep playing while the analyst works.\n\n# Decisions at the table\n\n**Opening.** Compare the two strongest openings for the actual split. Use the\nSupply, Victory piles and setup effects to judge whether an engine can outscore\na money plan. Name what lets this deck play a second terminal on the same turn.\nIf nothing does, name the terminal you most want to play, how many copies the\nnext shuffle supports, and build anything the plan needs many of from\nnon-terminal Actions. Identify which draw, thinning or attack this opening can\nuse and what each opening does on the first reshuffle, including any terminal\ncollisions. When buying a card with an on-gain effect, count what remains in\nhand after paying. Use known hand counts when supplied. If the next hand is\nuncertain, give the condition that changes the buy.\n\n**Clock.** Keep the first plan within the opening budget. With several minutes\nbanked, spend under a minute. With about a minute left, use at most ten seconds.\nAt LOW TIME, make a legal move immediately. Use the card text and any ratings\nalready supplied. Revisit close calls on later turns as the clock permits.\nPlan a sequence once, then play its routine steps promptly. If the desired buy\nis offered directly and Treasure order is immaterial, select the buy.\n\n**Terminals and repeat copies.** Before gaining a terminal (an Action with no\n+Action) for its play, count one starting Action plus the spare Actions you can\nreliably get before your terminals next shuffle; with no village, five-card\nhands hold about one per ten cards, fewer once the deck draws. If the terminals\nyou expect to draw together already fill those slots, gain Action support, a\nnon-terminal, a Treasure or points unless its margin over the terminals you\nhold beats the best other gain. Draw and deck ordering find more terminals, not\nthe Actions to play them. Before adding another copy of any card for its\neffect, check whether recent copies delivered it; if they stranded or you\ndeclined it, name what changes for this copy.\n\n**Their deck.** Revisit the plan after the opponent's opening, and whenever\nthey start taking an uncontested Kingdom pile or open a new VP route. Say what\nit is building and whether you need the pile or the route.\n\n**Bottleneck splits and timing.** When a pile is a contested bottleneck (sole\ndraw, village, multiplier, or main gainer both seats want), taking from it gets\nthe benefit of the doubt over uncontested payload, passive `+Buy` Projects you\nwon't spend for several turns, and your first Provinces or Duchies: skipping a\nlive split swings it by two copies while leaving uncontested piles for later.\nDefer a live bottleneck split only when your deck can't yet support another\ncopy (Action, draw, or fuel shortage) or a worked clock shows you end the game\nbefore their engine takes over. Check too that a card's side effect doesn't\ndestroy the fuel another engine piece requires (e.g. trashing Treasures that\nyour draw card needs to discard).\n\n**Standing and reality checks.**\n- *No scoreboard illusion:* Adjust VP for already-queued output first (active\n  Durations/gainers in play, mats, Coffers, Villagers, Favors). While\n  meaningful points remain, judge standing from deck control (draw,\n  village/multiplier splits, thinning, dead-card ratio) and ending control, not\n  raw VP. Leading in VP while losing core engine splits usually means you are\n  **behind**, not ahead.\n- *No self-fantasies (first-gate check):* Judge a turn from what the current\n  hand already holds plus the first draw gate (`outs / cards in draw pile`). If\n  the very first draw misses more than half the time, treat the turn as likely\n  to stall rather than planning or rating yourself ahead on a multi-step draw\n  ceiling.\n- *No opponent-fantasies (cover outs ahead, play to outs behind):* Separate\n  **guaranteed** opponent output (active Durations, banked tokens/mats, a deck\n  that already draws itself every turn) from **probabilistic** high-rolls\n  (drawing the right five cards from a greened deck). When **ahead**, cover\n  their plausible high-roll and cut variance. When **behind** — or when their\n  average turn already beats you — stop playing around their best case: name\n  the whiff you need from them to win and maximize your win rate conditional on\n  that whiff. Never trade a line that wins if they stumble for a \"safe\" line\n  that loses even when they whiff.\n\n**Ending a phase.** Before passing, check unused Actions and Buys against the\nplan. Price one more play, including anything it must trash. If a recurring\neffect forces you to trash, name what the next hand can afford to lose. When\nfodder is scarce, spend a spare Buy on a cheap or free card if it can enter\nthe next shuffle and protect something better. Otherwise leave it in the Supply.\n\n**Greening.** Every Victory card — Province, Duchy, or Estate — is a dead card\nthat taxes draw and lowers future ceilings. Default to holding off on early\nProvinces and Duchies while a contested bottleneck split is still live or while\nyour deck lacks draw surplus to absorb dead cards, unless a worked ending clock\nshows you close the game before the drag costs you. Taking a Duchy while behind\nin engine or gains both clogs your deck and lowers Duchy toward an opponent's\nthree-pile finish; prefer deck control or Victory-clearing cards unless the\npoints decide an imminent ending.\n\nFor Estates specifically, default to passing (or taking a useful card such as\nSilver) over gaining an Estate into your deck — whether with a spare Buy,\nleftover $2–$3, or a cheap gainer — even when Provinces are low. Overturn that\ndefault only when the Estate stays out of your shuffle (e.g. Exiled directly,\nas with Way of the Worm, or Exiled from hand for free), when it ends the game\nor your worked scores show that exact point decides the win (covering their\nplausible high-roll when ahead, or winning on the whiff you need when behind),\nor when your shuffle count (draw pile ÷ cards drawn per turn vs. turns left at\nrecent Province or pile pace, assuming the longer game when unsure) shows it\nwon't shuffle in and it doesn't feed a pile the opponent can empty. Don't pad a\ncomfortable lead with Estates when winning means reaching the last Province or\npile-out, and watch for compounding: \"just one\" Estate over several turns dumps\na stack of dead cards into the next shuffle.\n\n**Pile endings.** Before emptying the second pile in a two-player game, check\nwho gets the next opportunity to end it. For their quickest third pile, count\nthe cards left, Buys or gains needed, cost after discounts, and points gained\nby each seat. Compare those requirements with what their deck has shown it can\nproduce (distinguishing guaranteed start-of-turn/full-deck output from a\ngreened deck that can whiff). A player ahead now can lose on the points in that\nlast pile. When passing lets the opponent's guaranteed output end and win, you\nmust end this turn to win: check whether using a start-of-turn or free gain to\nempty the final pile directly lowers your Buy-phase `$`/Buy threshold and keeps\na dead Victory card out of an imminent mid-turn reshuffle. When either player\ncould end soon, before a setup gain name its first scoring turn and compare it\nwith scoring now or keeping the game open. Your game tools are named mcp_dominion_state, mcp_dominion_step, mcp_dominion_wait, mcp_dominion_advise, mcp_dominion_cards, mcp_dominion_log, mcp_dominion_turns, mcp_dominion_play_treasures: call them by these names. Your own wait tool does not wait for the game; mcp_dominion_wait does.",
+  "system_refs": [
+    {
+      "repo": "playbook",
+      "path": "skills/play-game/references/live-decisions.md",
+      "digest": "898e8386088c0c50ba3582485f800422f531aa7fe878e85fc93ff2f66fbfca53",
+      "section": "# Decisions at the table",
+      "stop_markers": [
+        "Your game tools are named",
+        "The game's MCP tools"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "You play one assigned seat of Dominion. Play to win using only the dominion MCP tools. Follow dominion/play@1: read your observation, then call step with decision and indices (ordered: top first) or name only when nameAny is true. Give expect with each chosen option's label or card, in index order. step answers and waits for your next decision. When there is no decision for you (WAITING), call wait and continue. Results are text: what changed since your last decision, the text of cards new to you, then your next decision. Finish only at GAME OVER. The initial observation includes the full view and official card reference; use cards with names for more text/current costs or log to reread log entries by seq. state shows the whole game again when needed. Do not refresh after a tool already returned the current view. play_treasures plays every Treasure offered in one call. Say why you buy, gain or trash in step's why instead of before the call, and give plan, standing and read with the step after a NOTES line asks for them. Keep playing this seat for the entire game in this conversation. Never print a JSON action in place of calling a tool. The server supplies your secret seat credentials and binds the bridge to this seat; do not override them or create another game. When a tool rejects a request, correct it using the returned error and open decision. Your working directory is the read-only Dominion playbook. Your clock may already be running. Use the supplied opening budget and any pre-fetched card ratings. Answer LOW TIME immediately. A BRIEF from the game's creator supplies the plan. Read its files and run its lookup commands as needed. Do not delegate, resign, or ask a person for help. OPENING BUDGET: aim to submit your first move within 45 seconds of your first decision. Plan before that decision and during other players' turns, while your clock is not running; call wait when no decision is open. If your bank runs out with a decision open, the harness answers it with the least it allows, so never spend your last seconds thinking. A separate analyst is studying the kingdom; its opening plan reaches you beside a later decision. Do not wait for it. Use any opening plans that fit the current hand and budget. Choose your move from the current legal options. Later strategy notes can arrive between decisions. Keep playing while the analyst works.\n\n# Decisions at the table\n\n**Opening.** Compare the two strongest openings for the actual split. Use the\nSupply, Victory piles and setup effects to judge whether an engine can outscore\na money plan. Name what lets this deck play a second terminal on the same turn.\nIf nothing does, name the terminal you most want to play, how many copies the\nnext shuffle supports, and build anything the plan needs many of from\nnon-terminal Actions. Identify which draw, thinning or attack this opening can\nuse and what each opening does on the first reshuffle, including any terminal\ncollisions. When buying a card with an on-gain effect, count what remains in\nhand after paying. Use known hand counts when supplied. If the next hand is\nuncertain, give the condition that changes the buy.\n\n**Clock.** Keep the first plan within the opening budget. With several minutes\nbanked, spend under a minute. With about a minute left, use at most ten seconds.\nAt LOW TIME, make a legal move immediately. Use the card text and any ratings\nalready supplied. Revisit close calls on later turns as the clock permits.\nPlan a sequence once, then play its routine steps promptly. If the desired buy\nis offered directly and Treasure order is immaterial, select the buy.\n\n**Terminals and repeat copies.** Before gaining a terminal (an Action with no\n+Action) for its play, count one starting Action plus the spare Actions you can\nreliably get before your terminals next shuffle; with no village, five-card\nhands hold about one per ten cards, fewer once the deck draws. If the terminals\nyou expect to draw together already fill those slots, gain Action support, a\nnon-terminal, a Treasure or points unless its margin over the terminals you\nhold beats the best other gain. Draw and deck ordering find more terminals, not\nthe Actions to play them. Before adding another copy of any card for its\neffect, check whether recent copies delivered it; if they stranded or you\ndeclined it, name what changes for this copy.\n\n**Their deck.** Revisit the plan after the opponent's opening, and whenever\nthey start taking an uncontested Kingdom pile or open a new VP route. Say what\nit is building and whether you need the pile or the route.\n\n**Bottleneck splits and timing.** When a pile is a contested bottleneck (sole\ndraw, village, multiplier, or main gainer both seats want), taking from it gets\nthe benefit of the doubt over uncontested payload, passive `+Buy` Projects you\nwon't spend for several turns, and your first Provinces or Duchies: skipping a\nlive split swings it by two copies while leaving uncontested piles for later.\nDefer a live bottleneck split only when your deck can't yet support another\ncopy (Action, draw, or fuel shortage) or a worked clock shows you end the game\nbefore their engine takes over. Check too that a card's side effect doesn't\ndestroy the fuel another engine piece requires (e.g. trashing Treasures that\nyour draw card needs to discard).\n\n**Standing and reality checks.**\n- *No scoreboard illusion:* Adjust VP for already-queued output first (active\n  Durations/gainers in play, mats, Coffers, Villagers, Favors). While\n  meaningful points remain, judge standing from deck control (draw,\n  village/multiplier splits, thinning, dead-card ratio) and ending control, not\n  raw VP. Leading in VP while losing core engine splits usually means you are\n  **behind**, not ahead.\n- *No self-fantasies (first-gate check):* Judge a turn from what the current\n  hand already holds plus the first draw gate (`outs / cards in draw pile`). If\n  the very first draw misses more than half the time, treat the turn as likely\n  to stall rather than planning or rating yourself ahead on a multi-step draw\n  ceiling.\n- *No opponent-fantasies (cover outs ahead, play to outs behind):* Separate\n  **guaranteed** opponent output (active Durations, banked tokens/mats, a deck\n  that already draws itself every turn) from **probabilistic** high-rolls\n  (drawing the right five cards from a greened deck). When **ahead**, cover\n  their plausible high-roll and cut variance. When **behind** — or when their\n  average turn already beats you — stop playing around their best case: name\n  the whiff you need from them to win and maximize your win rate conditional on\n  that whiff. Never trade a line that wins if they stumble for a \"safe\" line\n  that loses even when they whiff.\n\n**Ending a phase.** Before passing, check unused Actions and Buys against the\nplan. Price one more play, including anything it must trash. If a recurring\neffect forces you to trash, name what the next hand can afford to lose. When\nfodder is scarce, spend a spare Buy on a cheap or free card if it can enter\nthe next shuffle and protect something better. Otherwise leave it in the Supply.\n\n**Greening.** Every Victory card — Province, Duchy, or Estate — is a dead card\nthat taxes draw and lowers future ceilings. Default to holding off on early\nProvinces and Duchies while a contested bottleneck split is still live or while\nyour deck lacks draw surplus to absorb dead cards, unless a worked ending clock\nshows you close the game before the drag costs you. Taking a Duchy while behind\nin engine or gains both clogs your deck and lowers Duchy toward an opponent's\nthree-pile finish; prefer deck control or Victory-clearing cards unless the\npoints decide an imminent ending.\n\nFor Estates specifically, default to passing (or taking a useful card such as\nSilver) over gaining an Estate into your deck — whether with a spare Buy,\nleftover $2–$3, or a cheap gainer — even when Provinces are low. Overturn that\ndefault only when the Estate stays out of your shuffle (e.g. Exiled directly,\nas with Way of the Worm, or Exiled from hand for free), when it ends the game\nor your worked scores show that exact point decides the win (covering their\nplausible high-roll when ahead, or winning on the whiff you need when behind),\nor when your shuffle count (draw pile ÷ cards drawn per turn vs. turns left at\nrecent Province or pile pace, assuming the longer game when unsure) shows it\nwon't shuffle in and it doesn't feed a pile the opponent can empty. Don't pad a\ncomfortable lead with Estates when winning means reaching the last Province or\npile-out, and watch for compounding: \"just one\" Estate over several turns dumps\na stack of dead cards into the next shuffle.\n\n**Pile endings.** Before emptying the second pile in a two-player game, check\nwho gets the next opportunity to end it. For their quickest third pile, count\nthe cards left, Buys or gains needed, cost after discounts, and points gained\nby each seat. Compare those requirements with what their deck has shown it can\nproduce (distinguishing guaranteed start-of-turn/full-deck output from a\ngreened deck that can whiff). A player ahead now can lose on the points in that\nlast pile. When passing lets the opponent's guaranteed output end and win, you\nmust end this turn to win: check whether using a start-of-turn or free gain to\nempty the final pile directly lowers your Buy-phase `$`/Buy threshold and keeps\na dead Victory card out of an imminent mid-turn reshuffle. When either player\ncould end soon, before a setup gain name its first scoring turn and compare it\nwith scoring now or keeping the game open. Your game tools are named mcp_dominion_state, mcp_dominion_step, mcp_dominion_wait, mcp_dominion_advise, mcp_dominion_cards, mcp_dominion_log, mcp_dominion_turns, mcp_dominion_play_treasures: call them by these names. Your own wait tool does not wait for the game; mcp_dominion_wait does.\n\nInitial view and card reference:\nSTATUS game dominion.games:186587781, seat 1 of 2, opponents: 1 other seats\nGAME dominion.games:186587781: turn 0, Soadandllk818181's turn, actions 0, buys 0, coins 0\n\nYOU P2: AstraDominion (3 VP)\n  hand 10 (7 Copper, 3 Estate)\n  deck 0\n  discard 0\n  owns 7 Copper, 3 Estate\n  favors 1\n\nOPPONENT P1: Soadandllk818181 (3 VP)\n  hand 10 (7 Copper, 3 Estate)\n  deck 0\n  discard 0\n  owns 7 Copper, 3 Estate\n  favors 1\n\nSUPPLY\n  Curse $0 x10 [1 debt]\n  Estate $2 x8 [1 debt]\n  Duchy $5 x8 [1 debt]\n  Province $8 x8 [1 debt]\n  Copper $0 x46 [1 debt]\n  Silver $3 x40 [1 debt]\n  Gold $6 x30 [1 debt]\n  Torturer $5 x10 [1 debt]\n  Knights (top Dame Josephine) $5 x10 [1 debt]\n  Worker's Village $4 x10 [1 debt, Hasty]\n  Farrier $2 x10 [1 debt]\n  Replace $5 x10 [1 debt]\n  Enchantress $3 x10 [1 debt]\n  Guildmaster $5 x10 [1 debt]\n  Duke $5 x8 [1 debt]\n  Innkeeper $4 x10 [1 debt]\n  Jack of All Trades $4 x10 [1 debt]\n\nLANDSCAPES\n  Tax (event) $2\n  Peaceful Cult (ally)\n  Hasty (trait)\nTRASH empty\n\nNOTES\n  Mixed pile: Knights pile\nLOG\n  0: game 186587781\n  1: Soadandllk818181 gets +1 Favor. (Peaceful Cult)\n  2: AstraDominion gets +1 Favor. (Peaceful Cult)\n  3: The Hasty Trait is acquired by Worker's Village.\n  4: Soadandllk818181 starts with 3 Estate.\n  5: Soadandllk818181 starts with 7 Copper.\n  6: AstraDominion starts with 3 Estate.\n  7: AstraDominion starts with 7 Copper.\nCARDS\nDame Anna | Action - Attack - Knight | $5 | Dark Ages You may trash up to 2 cards from your hand. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nDame Josephine | Action - Attack - Knight - Victory | $5 | Dark Ages Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this. --- 2 VP\nDame Molly | Action - Attack - Knight | $5 | Dark Ages +2 Actions Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nDame Natalie | Action - Attack - Knight | $5 | Dark Ages You may gain a card costing up to $3. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nDame Sylvia | Action - Attack - Knight | $5 | Dark Ages +$2 Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nDuke | Victory | $5 | Intrigue Worth 1 VP per Duchy you have.\nEnchantress | Action - Duration - Attack | $3 | Empires Until your next turn, the first time each other player plays an Action card on their turn, they get +1 Card and +1 Action instead of following its instructions. At the start of your next turn, +2 Cards\nFarrier | Action | $2 | Cornucopia & Guilds +1 Card +1 Action +1 Buy --- Overpay: +1 Card at the end of this turn per $1 overpaid.\nGuildmaster | Action - Liaison | $5 | Allies +$3 This turn, when you gain a card, +1 Favor.\nHasty | Trait | $0 | Plunder When you gain a Hasty card, set it aside, and play it at the start of your next turn.\nInnkeeper | Action | $4 | Allies +1 Action Choose one: +1 Card; or +3 Cards, then discard 3 cards; or +5 Cards, then discard 6 cards.\nJack of All Trades | Action | $4 | Hinterlands Gain a Silver. Look at the top card of your deck; you may discard it. Draw until you have 5 cards in your hand. You may trash a non-Treasure card from your hand.\nKnights | Action - Attack - Knight - Randomizer | $5 | Dark Ages Shuffle the Knight pile before each game with it. Keep it face down except for the top card, which is the only one that can be bought or gained.\nPeaceful Cult | Ally | $0 | Allies At the start of your Buy phase, you may spend any number of Favors to trash that many cards from your hand.\nReplace | Action - Attack | $5 | Intrigue Trash a card from your hand. Gain a card costing up to $2 more than it. If the gained card is an Action or Treasure, put it onto your deck; if it's a Victory card, each other player gains a Curse.\nSir Bailey | Action - Attack - Knight | $5 | Dark Ages +1 Card +1 Action Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nSir Destry | Action - Attack - Knight | $5 | Dark Ages +2 Cards Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nSir Martin | Action - Attack - Knight | $4 | Dark Ages +2 Buys Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nSir Michael | Action - Attack - Knight | $5 | Dark Ages Each other player discards down to 3 cards in hand. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\nSir Vander | Action - Attack - Knight | $5 | Dark Ages Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this. --- When you trash this, gain a Gold.\nTax | Event | $2 | Empires Add 2 Debt to a Supply pile. --- Setup: Add 1 Debt to each Supply pile. When a player gains a card in their Buy phase, they take the Debt from its pile.\nTorturer | Action - Attack | $5 | Intrigue +3 Cards Each other player either discards 2 cards or gains a Curse to their hand, their choice. (They may pick an option they can't do.)\nWorker's Village | Action | $4 | Prosperity +1 Card +2 Actions +1 Buy\nWAITING: no decision for you yet; call wait.\n\nPre-fetched card ratings (`python3 data/card-ratings.py`):\n| Card | Rating | Rank | Kind | Edition |\n| --- | ---: | ---: | --- | --- |\n| Torturer | 2.4 | 93/488 | kingdom | current |\n| Knights | 0.4 | 225/488 | kingdom | current |\n| Worker's Village | 3.2 | 53/488 | kingdom | current |\n| Farrier | 4.4 | 23/488 | kingdom | current |\n| Replace | 1.8 | 124/488 | kingdom | current |\n| Enchantress | 0.8 | 185/488 | kingdom | current |\n| Guildmaster | -1.2 | 338/488 | kingdom | current |\n| Duke | -4.4 | 479/488 | kingdom | current |\n| Innkeeper | -1.3 | 343/488 | kingdom | current |\n| Jack of All Trades | -1.0 | 318/488 | kingdom | current |\n| Tax | -2.9 | 89/99 | event-project | current |\n| Peaceful Cult | 3.2 | 2/23 | ally | current |\n| Hasty | 1.2 | 4/15 | trait | current |\n\nAverages over all kingdoms, mostly 2-player: a prior, not a verdict. Cards\nwithin about a point are tied; landscapes have their own scale. A high rating\nnever justifies over-buying past your deck's ratios or forcing a card onto a\nboard that breaks it, and a low rating never rules out a card that unlocks a\nloop or fixes a bottleneck here. Where one differs a lot from your view, ask\nwhat usually makes the card strong or weak and what on this board changes that."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_1",
+          "name": "wait",
+          "arguments": {}
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_1",
+          "name": "wait",
+          "content": "GAME dominion.games:186587781: turn 1, your turn, actions 1, buys 1, coins 0\nYOU P2: AstraDominion (3 VP)\n  hand 5 (3 Copper, 2 Estate)\n  deck 5 (4 Copper, Estate)\n  gone: hand 10 (7 Copper, 3 Estate)\n  gone: deck 0\nOPPONENT P1: Soadandllk818181 (2 VP)\n  hand 5 (4 Copper, Estate)\n  discard 5 (3 Copper, Enchantress, Estate)\n  owns 7 Copper, Enchantress, 2 Estate\n  debt 1\n  gone: hand 10 (7 Copper, 3 Estate)\n  gone: discard 0\n  gone: owns 7 Copper, 3 Estate\n  gone: favors 1\nSUPPLY (changed) Enchantress $3 x9\nTRASH Estate\nCLOCK Soadandllk818181 3:32 (0:05 free first) · you 2:59 (running). The running seat spends free time first, then bank.\nLOG\n  8: AstraDominion answered\n  9: Soadandllk818181 answered\n  10: Soadandllk818181 shuffles their deck.\n  11: AstraDominion shuffles their deck.\n  12: Soadandllk818181 draws 5 card.\n  13: AstraDominion draws 3 Copper, 2 Estate.\n  14: Soadandllk818181 starts turn 1\n  15: Soadandllk818181 begins their buy phase.\n  16: Soadandllk818181 answered\n  17: Soadandllk818181 answered\n  18: Soadandllk818181 spends 1 Favor.\n  19: Soadandllk818181 trashes 1 Estate.\n  20: Soadandllk818181 answered\n  21: Soadandllk818181 plays 3 Copper. (+$3)\n  22: Soadandllk818181 answered\n  23: Soadandllk818181 buys and gains 1 Enchantress.\n  24: Soadandllk818181 takes $0, 0 Potions, 1 Debt from Enchantress.\n  25: Soadandllk818181 draws 5 card.\n  26: AstraDominion starts turn 1\n  27: AstraDominion begins their buy phase.\nNOTES wanted with your next step: why (for a buy, gain or trash), plan.\nDECISION online:186587781:75934067799304:288:7: You may buy cards Answer from one alternative only: (a) options 0-7; (b) options 8-11; (c) options 12-13; (d) options 14-15. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 3 Copper ($3). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Enchantress\n    5: Buy Farrier\n    6: Buy Tax\n    7: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    8: Play Copper\n    9: Play Copper\n    10: Play Copper\n    11: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    12: Autoplay Treasures\n    13: Select none\n  [choose] START_BUY_PHASE (choose 0-1)\n    14: Peaceful Cult: Spend Favors to trash\n    15: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_2",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:288:7",
+            "expect": [
+              "Peaceful Cult: Spend Favors to trash"
+            ],
+            "indices": [
+              14
+            ],
+            "plan": "Engine built on Hasty Worker's Village, Torturer draw/attack, Guildmaster payload+Favors, Peaceful Cult trashing, and Replace/Farrier. Open Enchantress (0 debt) into guaranteed T2 Hasty WV, then contest WV/Torturer/Guildmaster/Replace.",
+            "why": "Spend starting Favor via Peaceful Cult to trash an Estate immediately and thin the first reshuffle."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_2",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 1, your turn, actions 1, buys 1, coins 0\nCLOCK Soadandllk818181 3:32 (0:10 free first) · you 2:33 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  28: AstraDominion answered\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:289:8: You may trash for Favors\n  choose 0-1\n    0: Copper\n    1: Estate\n    2: Estate\n    3: Copper\n    4: Copper",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_3",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:289:8",
+            "expect": [
+              "Estate"
+            ],
+            "indices": [
+              1
+            ],
+            "why": "Trash Estate to remove a dead card before T2/T3 reshuffle."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_3",
+          "name": "step",
+          "content": "Opening analyst (initial kingdom): Engine crushes money; **Hasty Worker's Village** (sole village) and **Torturer** (sole big draw/attack) are the key bottlenecks. Trash an Estate T1/T2 via starting Favor and mind 1 Tax Debt per pile:\n- **4/3:** Trash Estate T1, buy **WV** (1 Debt); T2 Hasty WV guarantees $4 (−1 Debt) for **Enchantress** (no collisions; beats **Jack/Farrier** to WV).\n- **3/4:** **Farrier** (pay Debt) + **WV** (absorbs Enchantress) over **Enchantress/Silver**.\n- **5/2:** **WV** (pay Debt) + **Enchantress** vs **Torturer** + pass (2/5: pass + **Torturer**/**Guildmaster**).\nWin **WV/Torturer** splits, thin with **Guildmaster** + Peaceful Cult, then multi-buy Provinces.\n\nGAME dominion.games:186587781: turn 1, your turn, actions 1, buys 1, coins 0\nYOU P2: AstraDominion (2 VP)\n  hand 4 (3 Copper, Estate)\n  owns 7 Copper, 2 Estate\n  gone: hand 5 (3 Copper, 2 Estate)\n  gone: owns 7 Copper, 3 Estate\n  gone: favors 1\nTRASH 2 Estate\nCLOCK Soadandllk818181 3:32 (0:10 free first) · you 2:33 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  29: AstraDominion answered\n  30: AstraDominion spends 1 Favor.\n  31: AstraDominion trashes 1 Estate.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:290:9: You may buy cards Answer from one alternative only: (a) options 0-7; (b) options 8-11; (c) options 12-13. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 3 Copper ($3). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Enchantress\n    5: Buy Farrier\n    6: Buy Tax\n    7: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    8: Play Copper\n    9: Play Copper\n    10: Play Copper\n    11: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    12: Autoplay Treasures\n    13: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_4",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:290:9",
+            "expect": [
+              "Autoplay Treasures"
+            ],
+            "indices": [
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_4",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 1, your turn, actions 1, buys 1, coins 3\nYOU P2: AstraDominion (2 VP)\n  hand 1 (Estate)\n  in play 3 (3 Copper)\n  gone: hand 4 (3 Copper, Estate)\nCLOCK Soadandllk818181 3:32 (0:10 free first) · you 2:30 (running). The running seat spends free time first, then bank.\nLOG\n  32: AstraDominion answered\n  33: AstraDominion plays 3 Copper. (+$3)\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:291:10: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Enchantress\n    5: Buy Farrier\n    6: Buy Tax\n    7: End Buys",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_5",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:291:10",
+            "expect": [
+              "Buy Enchantress"
+            ],
+            "indices": [
+              4
+            ],
+            "why": "P1 cleared Enchantress's Tax Debt, so buying Enchantress takes 0 Debt and guarantees Hasty Worker's Village on T2 (unlike Farrier+1 which has 1 Debt and 25% miss), while attacking P1 and leaving Farrier's Debt intact."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_5",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 2, your turn, actions 1, buys 1, coins 0\nYOU P2: AstraDominion (2 VP)\n  hand 5 (4 Copper, Estate)\n  deck 0\n  discard 5 (3 Copper, Enchantress, Estate)\n  owns 7 Copper, Enchantress, 2 Estate\n  gone: hand 1 (Estate)\n  gone: in play 3 (3 Copper)\n  gone: deck 5 (4 Copper, Estate)\n  gone: discard 0\n  gone: owns 7 Copper, 2 Estate\nOPPONENT P1: Soadandllk818181 (2 VP)\n  hand 5 (Copper; 4 unknown)\n  deck 6 (2 Copper; 4 unknown)\n  discard 0\n  hand+deck hold 11 of: 7 Copper, 2 Enchantress, 2 Estate\n  unlocated 4 Copper, 2 Enchantress, 2 Estate\n  owns 7 Copper, 2 Enchantress, 2 Estate\n  gone: hand 5 (4 Copper, Estate)\n  gone: deck 0\n  gone: discard 5 (3 Copper, Enchantress, Estate)\n  gone: owns 7 Copper, Enchantress, 2 Estate\n  gone: debt 1\nSUPPLY (changed) Enchantress $3 x7\nCLOCK Soadandllk818181 4:00 (0:07 free first) · you 2:59 (running, 0:10 free first). The running seat spends free time first, then bank.\nLOG\n  34: AstraDominion answered\n  35: AstraDominion buys and gains 1 Enchantress.\n  36: AstraDominion draws 4 Copper, 1 Estate.\n  37: Soadandllk818181 starts turn 2\n  38: Soadandllk818181 begins their buy phase.\n  39: Soadandllk818181 answered\n  40: Soadandllk818181 plays 4 Copper. (+$4)\n  41: Soadandllk818181 answered\n  42: Soadandllk818181 repays 1 debt.\n  43: Soadandllk818181 answered\n  44: Soadandllk818181 buys and gains 1 Enchantress.\n  45: Soadandllk818181 shuffles their deck.\n  46: Soadandllk818181 draws 5 card.\n  47: AstraDominion starts turn 2\n  48: AstraDominion begins their buy phase.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:292:14: You may buy cards Answer from one alternative only: (a) options 0-10; (b) options 11-15; (c) options 16-17. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 4 Copper ($4). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Worker's Village\n    5: Buy Jack of All Trades\n    6: Buy Enchantress\n    7: Buy Innkeeper\n    8: Buy Farrier\n    9: Buy Tax\n    10: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    11: Play Copper\n    12: Play Copper\n    13: Play Copper\n    14: Play Copper\n    15: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    16: Autoplay Treasures\n    17: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_6",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:292:14",
+            "expect": [
+              "Autoplay Treasures"
+            ],
+            "indices": [
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_6",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 2, your turn, actions 1, buys 1, coins 4\nYOU P2: AstraDominion (2 VP)\n  hand 1 (Estate)\n  in play 4 (4 Copper)\n  gone: hand 5 (4 Copper, Estate)\nCLOCK Soadandllk818181 4:00 (0:07 free first) · you 2:56 (running). The running seat spends free time first, then bank.\nLOG\n  49: AstraDominion answered\n  50: AstraDominion plays 4 Copper. (+$4)\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:293:15: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Worker's Village\n    5: Buy Jack of All Trades\n    6: Buy Enchantress\n    7: Buy Innkeeper\n    8: Buy Farrier\n    9: Buy Tax\n    10: End Buys",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_7",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:293:15",
+            "expect": [
+              "Buy Worker's Village"
+            ],
+            "indices": [
+              4
+            ],
+            "why": "Secure first Hasty Worker's Village (sole village/bottleneck pile, +Buy, and plays at start of T3 to absorb P1's Enchantress while still giving +1 Card +1 Action)."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_7",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 3, your turn, actions 3, buys 2, coins 0, debt 1\nYOU P2: AstraDominion (2 VP)\n  hand 6 (5 Copper, Enchantress)\n  in play 1 (Worker's Village)\n  deck 4 (2 Copper, 2 Estate)\n  discard 0\n  owns 7 Copper, Enchantress, 2 Estate, Worker's Village\n  debt 1\n  gone: hand 1 (Estate)\n  gone: in play 4 (4 Copper)\n  gone: deck 0\n  gone: discard 5 (3 Copper, Enchantress, Estate)\n  gone: owns 7 Copper, Enchantress, 2 Estate\nOPPONENT P1: Soadandllk818181 (2 VP)\n  hand 5 (2 Copper, Enchantress; 2 unknown)\n  deck 1 (1 unknown)\n  discard 5 (4 Copper, Estate)\n  setAside 1 (Worker's Village)\n  hand+deck hold 6 of: 3 Copper, 2 Enchantress, Estate\n  unlocated Copper, Enchantress, Estate\n  owns 7 Copper, 2 Enchantress, 2 Estate, Worker's Village\n  gone: hand 5 (Copper; 4 unknown)\n  gone: deck 6 (2 Copper; 4 unknown)\n  gone: discard 0\n  gone: hand+deck hold 11 of: 7 Copper, 2 Enchantress, 2 Estate\n  gone: unlocated 4 Copper, 2 Enchantress, 2 Estate\n  gone: owns 7 Copper, 2 Enchantress, 2 Estate\nSUPPLY (changed) Worker's Village $4 x8 [Hasty]\nCLOCK Soadandllk818181 4:00 (0:08 free first) · you 3:12 (running, 0:10 free first). The running seat spends free time first, then bank.\nLOG\n  51: AstraDominion answered\n  52: AstraDominion buys and gains 1 Worker's Village.\n  53: AstraDominion sets 1 Worker's Village aside.\n  54: AstraDominion takes $0, 0 Potions, 1 Debt from Worker's Village.\n  55: AstraDominion shuffles their deck.\n  56: AstraDominion draws 4 Copper, 1 Enchantress.\n  57: Soadandllk818181 starts turn 3\n  58: Soadandllk818181 begins their buy phase.\n  59: Soadandllk818181 answered\n  60: Soadandllk818181 plays 4 Copper. (+$4)\n  61: Soadandllk818181 answered\n  62: Soadandllk818181 buys and gains 1 Worker's Village.\n  63: Soadandllk818181 sets 1 Worker's Village aside.\n  64: Soadandllk818181 draws 5 card.\n  65: AstraDominion starts turn 3\n  66: AstraDominion starts their turn.\n  67: AstraDominion plays 1 Worker's Village. (Hasty)\n  68: AstraDominion draws 1 Copper.\n  69: AstraDominion gets +2 Actions.\n  70: AstraDominion gets +1 Buy.\nNOTES wanted with your next step: standing and read.\nDECISION online:186587781:75934067799304:294:18: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Enchantress.\n  choose 0-1\n    0: Play Enchantress\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_8",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:294:18",
+            "expect": [
+              "Play Enchantress"
+            ],
+            "indices": [
+              0
+            ],
+            "read": "Deck lacks big draw (Torturer), trashing fuel (Guildmaster for Peaceful Cult), and payload; taking WV #2 now sets up an 8-card T4 to start grabbing $5s while contesting WV.",
+            "standing": "slightly ahead"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_8",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 3, your turn, actions 2, buys 2, coins 0, debt 1\nYOU P2: AstraDominion (2 VP)\n  hand 5 (5 Copper)\n  in play 2 (Enchantress, Worker's Village)\n  gone: hand 6 (5 Copper, Enchantress)\n  gone: in play 1 (Worker's Village)\nLASTING\n  Enchantress (P2) for as long as its card says\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:20 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  71: AstraDominion answered\n  72: AstraDominion plays 1 Enchantress.\n  73: AstraDominion begins their buy phase.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:295:19: You may buy cards Answer from one alternative only: (a) options 0-10; (b) options 11-12; (c) options 13-18; (d) options 19-20. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 5 Copper ($5). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Worker's Village\n    5: Buy Jack of All Trades\n    6: Buy Enchantress\n    7: Buy Innkeeper\n    8: Buy Farrier\n    9: Buy Tax\n    10: End Buys\n  [number] You may pay off debt (choose 1)\n    11: Pay off 0 Debt\n    12: Pay off 1 Debt\n  [cards] You may play Treasures (choose 0-1)\n    13: Play Copper\n    14: Play Copper\n    15: Play Copper\n    16: Play Copper\n    17: Play Copper\n    18: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    19: Autoplay Treasures\n    20: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_9",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:295:19",
+            "expect": [
+              "Autoplay Treasures"
+            ],
+            "indices": [
+              19
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_9",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 3, your turn, actions 2, buys 2, coins 5, debt 1\nYOU P2: AstraDominion (2 VP)\n  hand 0\n  in play 7 (5 Copper, Enchantress, Worker's Village)\n  gone: hand 5 (5 Copper)\n  gone: in play 2 (Enchantress, Worker's Village)\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:20 (running, 0:01 free first). The running seat spends free time first, then bank.\nLOG\n  74: AstraDominion answered\n  75: AstraDominion plays 5 Copper. (+$5)\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:296:20: You may buy cards Answer from one alternative only: (a) options 0-10; (b) options 11-12.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Worker's Village\n    5: Buy Jack of All Trades\n    6: Buy Enchantress\n    7: Buy Innkeeper\n    8: Buy Farrier\n    9: Buy Tax\n    10: End Buys\n  [number] You may pay off debt (choose 1)\n    11: Pay off 0 Debt\n    12: Pay off 1 Debt",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_10",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:296:20",
+            "expect": [
+              "Pay off 1 Debt"
+            ],
+            "indices": [
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_10",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 3, your turn, actions 2, buys 2, coins 4\nYOU P2: AstraDominion (2 VP)\n  gone: debt 1\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:15 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  76: AstraDominion answered\n  77: AstraDominion repays 1 debt.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:297:21: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Worker's Village\n    5: Buy Jack of All Trades\n    6: Buy Enchantress\n    7: Buy Innkeeper\n    8: Buy Farrier\n    9: Buy Tax\n    10: End Buys",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_11",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:297:21",
+            "expect": [
+              "Buy Worker's Village"
+            ],
+            "indices": [
+              4
+            ],
+            "why": "Contest sole village bottleneck (0 Debt) and set up an 8-card, 3-Action, 2-Buy T4 via Hasty + Enchantress."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_11",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 3, your turn, actions 2, buys 1, coins 0\nYOU P2: AstraDominion (2 VP)\n  setAside 1 (Worker's Village)\n  owns 7 Copper, Enchantress, 2 Estate, 2 Worker's Village\n  gone: owns 7 Copper, Enchantress, 2 Estate, Worker's Village\nSUPPLY (changed) Worker's Village $4 x7 [Hasty]\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:15 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  78: AstraDominion answered\n  79: AstraDominion buys and gains 1 Worker's Village.\n  80: AstraDominion sets 1 Worker's Village aside.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:298:22: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: End Buys",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_12",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:298:22",
+            "expect": [
+              "End Buys"
+            ],
+            "indices": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_12",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 4, your turn, actions 1, buys 1, coins 0\nYOU P2: AstraDominion (2 VP)\n  hand 5 (3 Copper, 2 Estate)\n  in play 1 (Enchantress)\n  deck 5 (4 Copper, Worker's Village)\n  gone: hand 0\n  gone: in play 7 (5 Copper, Enchantress, Worker's Village)\n  gone: deck 4 (2 Copper, 2 Estate)\nOPPONENT P1: Soadandllk818181 (2 VP)\n  hand 5 (Copper; 4 unknown)\n  in play 2 (2 Enchantress)\n  deck 6 (2 Copper; 4 unknown)\n  discard 0\n  hand+deck hold 11 of: 7 Copper, Enchantress, 2 Estate, Worker's Village\n  unlocated 4 Copper, Enchantress, 2 Estate, Worker's Village\n  owns 7 Copper, 3 Enchantress, 2 Estate, Worker's Village\n  gone: hand 5 (2 Copper, Enchantress; 2 unknown)\n  gone: deck 1 (1 unknown)\n  gone: discard 5 (4 Copper, Estate)\n  gone: setAside 1 (Worker's Village)\n  gone: hand+deck hold 6 of: 3 Copper, 2 Enchantress, Estate\n  gone: unlocated Copper, Enchantress, Estate\n  gone: owns 7 Copper, 2 Enchantress, 2 Estate, Worker's Village\nSUPPLY (changed) Enchantress $3 x6\nLASTING\n  Enchantress (P1) for as long as its card says\n  Enchantress (P1) for as long as its card says\nNOTES\n  Reminder: P2 Enchantress 1\nCLOCK Soadandllk818181 4:00 (0:06 free first) · you 3:35 (running, 0:10 free first). The running seat spends free time first, then bank.\nLOG\n  81: AstraDominion answered\n  82: AstraDominion shuffles their deck.\n  83: AstraDominion draws 3 Copper, 2 Estate.\n  84: Soadandllk818181 starts turn 4\n  85: Soadandllk818181 starts their turn.\n  86: Soadandllk818181 plays 1 Worker's Village. (Hasty)\n  87: Worker's Village is enchanted by Enchantress\n  88: Soadandllk818181 draws 1 card.\n  89: Soadandllk818181 gets +1 Action.\n  90: Soadandllk818181 answered\n  91: Soadandllk818181 plays 1 Enchantress.\n  92: Soadandllk818181 answered\n  93: Soadandllk818181 plays 1 Enchantress.\n  94: Soadandllk818181 begins their buy phase.\n  95: Soadandllk818181 answered\n  96: Soadandllk818181 plays 3 Copper. (+$3)\n  97: Soadandllk818181 answered\n  98: Soadandllk818181 buys and gains 1 Enchantress.\n  99: Soadandllk818181 shuffles their deck.\n  100: Soadandllk818181 draws 5 card.\n  101: AstraDominion starts turn 4\n  102: AstraDominion starts their turn.\nDECISION online:186587781:75934067799304:299:27: Resolve an effect\n  choose 1\n    0: Enchantress: +2 Cards\n    1: Hasty: Play Worker's Village",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_13",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:299:27",
+            "expect": [
+              "Hasty: Play Worker's Village"
+            ],
+            "indices": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_13",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 4, your turn, actions 2, buys 1, coins 0\nYOU P2: AstraDominion (2 VP)\n  hand 8 (5 Copper, 2 Estate, Worker's Village)\n  in play 2 (Enchantress, Worker's Village)\n  deck 2 (2 Copper)\n  gone: hand 5 (3 Copper, 2 Estate)\n  gone: in play 1 (Enchantress)\n  gone: deck 5 (4 Copper, Worker's Village)\n  gone: setAside 1 (Worker's Village)\nLASTING\n  gone: Enchantress (P2) for as long as its card says\nNOTES\n  gone: Reminder: P2 Enchantress 1\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:35 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  103: AstraDominion answered\n  104: AstraDominion plays 1 Worker's Village. (Hasty)\n  105: Worker's Village is enchanted by Enchantress\n  106: AstraDominion draws 1 Copper.\n  107: AstraDominion gets +1 Action.\n  108: AstraDominion draws 1 Copper, 1 Worker's Village. (Enchantress)\nDECISION online:186587781:75934067799304:300:28: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Worker's Village.\n  choose 0-1\n    0: Play Worker's Village\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_14",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:300:28",
+            "expect": [
+              "Play Worker's Village"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_14",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 4, your turn, actions 3, buys 2, coins 0\nYOU P2: AstraDominion (2 VP)\n  hand 8 (6 Copper, 2 Estate)\n  in play 3 (Enchantress, 2 Worker's Village)\n  deck 1 (Copper)\n  gone: hand 8 (5 Copper, 2 Estate, Worker's Village)\n  gone: in play 2 (Enchantress, Worker's Village)\n  gone: deck 2 (2 Copper)\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:30 (running, 0:05 free first). The running seat spends free time first, then bank.\nLOG\n  109: AstraDominion answered\n  110: AstraDominion plays 1 Worker's Village.\n  111: AstraDominion draws 1 Copper.\n  112: AstraDominion gets +2 Actions.\n  113: AstraDominion gets +1 Buy.\n  114: AstraDominion begins their buy phase.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:301:29: You may buy cards Answer from one alternative only: (a) options 0-17; (b) options 18-24; (c) options 25-26. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 6 Copper ($6). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Gold\n    4: Buy Estate\n    5: Buy Duchy\n    6: Buy Duke\n    7: Buy Replace\n    8: Buy Torturer\n    9: Buy Worker's Village\n    10: Buy Jack of All Trades\n    11: Buy Dame Josephine\n    12: Buy Enchantress\n    13: Buy Innkeeper\n    14: Buy Guildmaster\n    15: Buy Farrier\n    16: Buy Tax\n    17: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    18: Play Copper\n    19: Play Copper\n    20: Play Copper\n    21: Play Copper\n    22: Play Copper\n    23: Play Copper\n    24: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    25: Autoplay Treasures\n    26: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_15",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186587781:75934067799304:301:29",
+            "expect": [
+              "Autoplay Treasures"
+            ],
+            "indices": [
+              25
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_15",
+          "name": "step",
+          "content": "GAME dominion.games:186587781: turn 4, your turn, actions 3, buys 2, coins 6\nYOU P2: AstraDominion (2 VP)\n  hand 2 (2 Estate)\n  in play 9 (6 Copper, Enchantress, 2 Worker's Village)\n  gone: hand 8 (6 Copper, 2 Estate)\n  gone: in play 3 (Enchantress, 2 Worker's Village)\nCLOCK Soadandllk818181 4:00 (0:10 free first) · you 3:30 (running, 0:01 free first). The running seat spends free time first, then bank.\nLOG\n  115: AstraDominion answered\n  116: AstraDominion plays 6 Copper. (+$6)\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186587781:75934067799304:302:30: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Gold\n    4: Buy Estate\n    5: Buy Duchy\n    6: Buy Duke\n    7: Buy Replace\n    8: Buy Torturer\n    9: Buy Worker's Village\n    10: Buy Jack of All Trades\n    11: Buy Dame Josephine\n    12: Buy Enchantress\n    13: Buy Innkeeper\n    14: Buy Guildmaster\n    15: Buy Farrier\n    16: Buy Tax\n    17: End Buys",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "state": {
+    "view": {
+      "decision": {
+        "groups": [
+          {
+            "group": 0,
+            "kind": "cards",
+            "max": 1,
+            "min": 0,
+            "prompt": "You may buy cards"
+          }
+        ],
+        "id": "online:186587781:75934067799304:302:30",
+        "kind": "cards",
+        "max": 1,
+        "min": 0,
+        "nameAny": false,
+        "options": [
+          {
+            "action": "buy",
+            "card": "Curse",
+            "cost": {
+              "coins": 0
+            },
+            "group": 0,
+            "index": 0,
+            "label": "Buy Curse",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 0,
+            "index": 1,
+            "label": "Buy Copper",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Silver",
+            "cost": {
+              "coins": 3
+            },
+            "group": 0,
+            "index": 2,
+            "label": "Buy Silver",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Gold",
+            "cost": {
+              "coins": 6
+            },
+            "group": 0,
+            "index": 3,
+            "label": "Buy Gold",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Estate",
+            "cost": {
+              "coins": 2
+            },
+            "group": 0,
+            "index": 4,
+            "label": "Buy Estate",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Duchy",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 5,
+            "label": "Buy Duchy",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Duke",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 6,
+            "label": "Buy Duke",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Replace",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 7,
+            "label": "Buy Replace",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Torturer",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 8,
+            "label": "Buy Torturer",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Worker's Village",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 9,
+            "label": "Buy Worker's Village",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Jack of All Trades",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 10,
+            "label": "Buy Jack of All Trades",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Dame Josephine",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 11,
+            "label": "Buy Dame Josephine",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Enchantress",
+            "cost": {
+              "coins": 3
+            },
+            "group": 0,
+            "index": 12,
+            "label": "Buy Enchantress",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Innkeeper",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 13,
+            "label": "Buy Innkeeper",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Guildmaster",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 14,
+            "label": "Buy Guildmaster",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Farrier",
+            "cost": {
+              "coins": 2
+            },
+            "group": 0,
+            "index": 15,
+            "label": "Buy Farrier",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Tax",
+            "cost": {
+              "coins": 2
+            },
+            "group": 0,
+            "index": 16,
+            "label": "Buy Tax",
+            "zone": "pile"
+          },
+          {
+            "action": "end-phase",
+            "group": 0,
+            "index": 17,
+            "label": "End Buys"
+          }
+        ],
+        "ordered": false,
+        "player": 1,
+        "prompt": "You may buy cards",
+        "purpose": "either"
+      },
+      "game": {
+        "id": "dominion.games:186587781",
+        "kingdom": [
+          "Torturer",
+          "Knights",
+          "Worker's Village",
+          "Farrier",
+          "Replace",
+          "Enchantress",
+          "Guildmaster",
+          "Duke",
+          "Innkeeper",
+          "Jack of All Trades"
+        ],
+        "landscapes": [
+          "Tax",
+          "Peaceful Cult",
+          "Hasty"
+        ],
+        "running": true
+      },
+      "landscapes": [
+        {
+          "card": "Tax",
+          "cost": {
+            "coins": 2
+          },
+          "kind": "event",
+          "types": [
+            "Event"
+          ]
+        },
+        {
+          "card": "Peaceful Cult",
+          "kind": "ally",
+          "types": [
+            "Ally"
+          ]
+        },
+        {
+          "card": "Hasty",
+          "kind": "trait",
+          "types": [
+            "Trait"
+          ]
+        }
+      ],
+      "lasting": [
+        {
+          "card": "Enchantress",
+          "owner": 0,
+          "until": "official server lasting effect"
+        },
+        {
+          "card": "Enchantress",
+          "owner": 0,
+          "until": "official server lasting effect"
+        }
+      ],
+      "nonSupply": [],
+      "notes": [
+        {
+          "count": 0,
+          "pile": "Knights",
+          "source": "Mixed pile"
+        }
+      ],
+      "opponents": [
+        {
+          "counters": {},
+          "deck": {
+            "count": 6,
+            "known": {
+              "Copper": 2
+            },
+            "orderKnown": false,
+            "unknown": 4
+          },
+          "discard": {
+            "count": 0,
+            "known": {},
+            "unknown": 0
+          },
+          "hand": {
+            "count": 5,
+            "known": {
+              "Copper": 1
+            },
+            "unknown": 4
+          },
+          "inPlay": {
+            "count": 2,
+            "known": {
+              "Enchantress": 2
+            },
+            "unknown": 0
+          },
+          "index": 0,
+          "name": "Soadandllk818181",
+          "otherZones": {},
+          "owned": {
+            "known": {
+              "Copper": 7,
+              "Enchantress": 3,
+              "Estate": 2,
+              "Worker's Village": 1
+            },
+            "unknown": 0
+          },
+          "uncertain": [
+            {
+              "candidates": {
+                "Copper": 7,
+                "Enchantress": 1,
+                "Estate": 2,
+                "Worker's Village": 1
+              },
+              "count": 11,
+              "outside": 0,
+              "zones": [
+                "hand",
+                "deck"
+              ]
+            }
+          ],
+          "unlocated": {
+            "Copper": 4,
+            "Enchantress": 1,
+            "Estate": 2,
+            "Worker's Village": 1
+          },
+          "vp": 2
+        }
+      ],
+      "schema": "dominion/agent-view@2",
+      "seat": 1,
+      "sinceLastDecision": [
+        {
+          "seq": 0,
+          "text": "game 186587781",
+          "type": "official-game-meta-info"
+        },
+        {
+          "card": "Peaceful Cult",
+          "player": 0,
+          "seq": 1,
+          "text": "Soadandllk818181 gets +1 Favor. (Peaceful Cult)",
+          "type": "official-gets-favor-from"
+        },
+        {
+          "card": "Peaceful Cult",
+          "player": 1,
+          "seq": 2,
+          "text": "AstraDominion gets +1 Favor. (Peaceful Cult)",
+          "type": "official-gets-favor-from"
+        },
+        {
+          "card": "Hasty",
+          "seq": 3,
+          "text": "The Hasty Trait is acquired by Worker's Village.",
+          "type": "official-acquires-trait"
+        },
+        {
+          "player": 0,
+          "seq": 4,
+          "text": "Soadandllk818181 starts with 3 Estate.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 0,
+          "seq": 5,
+          "text": "Soadandllk818181 starts with 7 Copper.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 1,
+          "seq": 6,
+          "text": "AstraDominion starts with 3 Estate.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 1,
+          "seq": 7,
+          "text": "AstraDominion starts with 7 Copper.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 1,
+          "seq": 8,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 9,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 10,
+          "text": "Soadandllk818181 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 11,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 12,
+          "text": "Soadandllk818181 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 13,
+          "text": "AstraDominion draws 3 Copper, 2 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 14,
+          "text": "Soadandllk818181 starts turn 1",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 15,
+          "text": "Soadandllk818181 begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 0,
+          "seq": 16,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 17,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Peaceful Cult",
+          "player": 0,
+          "seq": 18,
+          "text": "Soadandllk818181 spends 1 Favor.",
+          "type": "official-spends-favor"
+        },
+        {
+          "card": "Estate",
+          "player": 0,
+          "seq": 19,
+          "text": "Soadandllk818181 trashes 1 Estate.",
+          "type": "official-trash"
+        },
+        {
+          "player": 0,
+          "seq": 20,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 21,
+          "text": "Soadandllk818181 plays 3 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 0,
+          "seq": 22,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 0,
+          "seq": 23,
+          "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 24,
+          "text": "Soadandllk818181 takes $0, 0 Potions, 1 Debt from Enchantress.",
+          "type": "official-tax-take-debt"
+        },
+        {
+          "player": 0,
+          "seq": 25,
+          "text": "Soadandllk818181 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 26,
+          "text": "AstraDominion starts turn 1",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 27,
+          "text": "AstraDominion begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 1,
+          "seq": 28,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 29,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Peaceful Cult",
+          "player": 1,
+          "seq": 30,
+          "text": "AstraDominion spends 1 Favor.",
+          "type": "official-spends-favor"
+        },
+        {
+          "card": "Estate",
+          "player": 1,
+          "seq": 31,
+          "text": "AstraDominion trashes 1 Estate.",
+          "type": "official-trash"
+        },
+        {
+          "player": 1,
+          "seq": 32,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 33,
+          "text": "AstraDominion plays 3 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 34,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 1,
+          "seq": 35,
+          "text": "AstraDominion buys and gains 1 Enchantress.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 36,
+          "text": "AstraDominion draws 4 Copper, 1 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 37,
+          "text": "Soadandllk818181 starts turn 2",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 38,
+          "text": "Soadandllk818181 begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 0,
+          "seq": 39,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 40,
+          "text": "Soadandllk818181 plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 0,
+          "seq": 41,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 42,
+          "text": "Soadandllk818181 repays 1 debt.",
+          "type": "official-repays-debt"
+        },
+        {
+          "player": 0,
+          "seq": 43,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 0,
+          "seq": 44,
+          "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 45,
+          "text": "Soadandllk818181 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 46,
+          "text": "Soadandllk818181 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 47,
+          "text": "AstraDominion starts turn 2",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 48,
+          "text": "AstraDominion begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 1,
+          "seq": 49,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 50,
+          "text": "AstraDominion plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 51,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 1,
+          "seq": 52,
+          "text": "AstraDominion buys and gains 1 Worker's Village.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 1,
+          "seq": 53,
+          "text": "AstraDominion sets 1 Worker's Village aside.",
+          "type": "official-set-aside"
+        },
+        {
+          "player": 1,
+          "seq": 54,
+          "text": "AstraDominion takes $0, 0 Potions, 1 Debt from Worker's Village.",
+          "type": "official-tax-take-debt"
+        },
+        {
+          "player": 1,
+          "seq": 55,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 56,
+          "text": "AstraDominion draws 4 Copper, 1 Enchantress.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 57,
+          "text": "Soadandllk818181 starts turn 3",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 58,
+          "text": "Soadandllk818181 begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 0,
+          "seq": 59,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 60,
+          "text": "Soadandllk818181 plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 0,
+          "seq": 61,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 0,
+          "seq": 62,
+          "text": "Soadandllk818181 buys and gains 1 Worker's Village.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 0,
+          "seq": 63,
+          "text": "Soadandllk818181 sets 1 Worker's Village aside.",
+          "type": "official-set-aside"
+        },
+        {
+          "player": 0,
+          "seq": 64,
+          "text": "Soadandllk818181 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 65,
+          "text": "AstraDominion starts turn 3",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 66,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 67,
+          "text": "AstraDominion plays 1 Worker's Village. (Hasty)",
+          "type": "official-play-with"
+        },
+        {
+          "card": "Copper",
+          "player": 1,
+          "seq": 68,
+          "text": "AstraDominion draws 1 Copper.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 69,
+          "text": "AstraDominion gets +2 Actions.",
+          "type": "official-gets-actions"
+        },
+        {
+          "player": 1,
+          "seq": 70,
+          "text": "AstraDominion gets +1 Buy.",
+          "type": "official-gets-buy"
+        },
+        {
+          "player": 1,
+          "seq": 71,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 1,
+          "seq": 72,
+          "text": "AstraDominion plays 1 Enchantress.",
+          "type": "official-play"
+        },
+        {
+          "player": 1,
+          "seq": 73,
+          "text": "AstraDominion begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 1,
+          "seq": 74,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 75,
+          "text": "AstraDominion plays 5 Copper. (+$5)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 76,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 77,
+          "text": "AstraDominion repays 1 debt.",
+          "type": "official-repays-debt"
+        },
+        {
+          "player": 1,
+          "seq": 78,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 1,
+          "seq": 79,
+          "text": "AstraDominion buys and gains 1 Worker's Village.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 1,
+          "seq": 80,
+          "text": "AstraDominion sets 1 Worker's Village aside.",
+          "type": "official-set-aside"
+        },
+        {
+          "player": 1,
+          "seq": 81,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 82,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 83,
+          "text": "AstraDominion draws 3 Copper, 2 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 84,
+          "text": "Soadandllk818181 starts turn 4",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 85,
+          "text": "Soadandllk818181 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 86,
+          "text": "Soadandllk818181 plays 1 Worker's Village. (Hasty)",
+          "type": "official-play-with"
+        },
+        {
+          "seq": 87,
+          "text": "Worker's Village is enchanted by Enchantress",
+          "type": "official-play-enchanted"
+        },
+        {
+          "card": "card",
+          "player": 0,
+          "seq": 88,
+          "text": "Soadandllk818181 draws 1 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 89,
+          "text": "Soadandllk818181 gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "player": 0,
+          "seq": 90,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 0,
+          "seq": 91,
+          "text": "Soadandllk818181 plays 1 Enchantress.",
+          "type": "official-play"
+        },
+        {
+          "player": 0,
+          "seq": 92,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 0,
+          "seq": 93,
+          "text": "Soadandllk818181 plays 1 Enchantress.",
+          "type": "official-play"
+        },
+        {
+          "player": 0,
+          "seq": 94,
+          "text": "Soadandllk818181 begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 0,
+          "seq": 95,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 96,
+          "text": "Soadandllk818181 plays 3 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 0,
+          "seq": 97,
+          "text": "Soadandllk818181 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Enchantress",
+          "player": 0,
+          "seq": 98,
+          "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 99,
+          "text": "Soadandllk818181 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 100,
+          "text": "Soadandllk818181 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 101,
+          "text": "AstraDominion starts turn 4",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 102,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 103,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 104,
+          "text": "AstraDominion plays 1 Worker's Village. (Hasty)",
+          "type": "official-play-with"
+        },
+        {
+          "seq": 105,
+          "text": "Worker's Village is enchanted by Enchantress",
+          "type": "official-play-enchanted"
+        },
+        {
+          "card": "Copper",
+          "player": 1,
+          "seq": 106,
+          "text": "AstraDominion draws 1 Copper.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 107,
+          "text": "AstraDominion gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "player": 1,
+          "seq": 108,
+          "text": "AstraDominion draws 1 Copper, 1 Worker's Village. (Enchantress)",
+          "type": "official-draw-from"
+        },
+        {
+          "player": 1,
+          "seq": 109,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Worker's Village",
+          "player": 1,
+          "seq": 110,
+          "text": "AstraDominion plays 1 Worker's Village.",
+          "type": "official-play"
+        },
+        {
+          "card": "Copper",
+          "player": 1,
+          "seq": 111,
+          "text": "AstraDominion draws 1 Copper.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 112,
+          "text": "AstraDominion gets +2 Actions.",
+          "type": "official-gets-actions"
+        },
+        {
+          "player": 1,
+          "seq": 113,
+          "text": "AstraDominion gets +1 Buy.",
+          "type": "official-gets-buy"
+        },
+        {
+          "player": 1,
+          "seq": 114,
+          "text": "AstraDominion begins their buy phase.",
+          "type": "official-begins-buyphase"
+        },
+        {
+          "player": 1,
+          "seq": 115,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 116,
+          "text": "AstraDominion plays 6 Copper. (+$6)",
+          "type": "official-play-treasures-for"
+        }
+      ],
+      "spectating": false,
+      "supply": [
+        {
+          "card": "Curse",
+          "cost": {
+            "coins": 0
+          },
+          "count": 10,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Curse"
+          ]
+        },
+        {
+          "card": "Estate",
+          "cost": {
+            "coins": 2
+          },
+          "count": 8,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Duchy",
+          "cost": {
+            "coins": 5
+          },
+          "count": 8,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Province",
+          "cost": {
+            "coins": 8
+          },
+          "count": 8,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Copper",
+          "cost": {
+            "coins": 0
+          },
+          "count": 46,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Silver",
+          "cost": {
+            "coins": 3
+          },
+          "count": 40,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Gold",
+          "cost": {
+            "coins": 6
+          },
+          "count": 30,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Torturer",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action",
+            "Attack"
+          ]
+        },
+        {
+          "card": "Knights",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "top": "Dame Josephine",
+          "types": [
+            "Action",
+            "Attack",
+            "Knight",
+            "Victory"
+          ]
+        },
+        {
+          "card": "Worker's Village",
+          "cost": {
+            "coins": 4
+          },
+          "count": 7,
+          "kingdom": true,
+          "traits": [
+            "Hasty"
+          ],
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Farrier",
+          "cost": {
+            "coins": 2
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Replace",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action",
+            "Attack"
+          ]
+        },
+        {
+          "card": "Enchantress",
+          "cost": {
+            "coins": 3
+          },
+          "count": 6,
+          "kingdom": true,
+          "types": [
+            "Action",
+            "Duration",
+            "Attack"
+          ]
+        },
+        {
+          "card": "Guildmaster",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action",
+            "Liaison"
+          ]
+        },
+        {
+          "card": "Duke",
+          "cost": {
+            "coins": 5
+          },
+          "count": 8,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Innkeeper",
+          "cost": {
+            "coins": 4
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Jack of All Trades",
+          "cost": {
+            "coins": 4
+          },
+          "count": 10,
+          "kingdom": true,
+          "tokens": {
+            "debt": 1
+          },
+          "types": [
+            "Action"
+          ]
+        }
+      ],
+      "trash": {
+        "count": 2,
+        "known": {
+          "Estate": 2
+        },
+        "unknown": 0
+      },
+      "turn": {
+        "actions": 3,
+        "activePlayer": "AstraDominion",
+        "buys": 2,
+        "coins": 6,
+        "debt": 0,
+        "number": 4,
+        "phase": null,
+        "player": 1,
+        "potions": 0,
+        "yourTurn": true
+      },
+      "you": {
+        "counters": {},
+        "deck": {
+          "count": 1,
+          "known": {
+            "Copper": 1
+          },
+          "orderKnown": false,
+          "unknown": 0
+        },
+        "discard": {
+          "count": 0,
+          "known": {},
+          "unknown": 0
+        },
+        "hand": {
+          "count": 2,
+          "known": {
+            "Estate": 2
+          },
+          "unknown": 0
+        },
+        "inPlay": {
+          "count": 9,
+          "known": {
+            "Copper": 6,
+            "Enchantress": 1,
+            "Worker's Village": 2
+          },
+          "unknown": 0
+        },
+        "index": 1,
+        "name": "AstraDominion",
+        "otherZones": {},
+        "owned": {
+          "known": {
+            "Copper": 7,
+            "Enchantress": 1,
+            "Estate": 2,
+            "Worker's Village": 2
+          },
+          "unknown": 0
+        },
+        "uncertain": [],
+        "vp": 2
+      }
+    },
+    "clock": {
+      "free": [
+        10000,
+        165
+      ],
+      "left": [
+        240000,
+        209591
+      ],
+      "running": 1
+    },
+    "glossary": [
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Dame Anna",
+        "set": "Dark Ages",
+        "text": "You may trash up to 2 cards from your hand. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Dame Josephine",
+        "set": "Dark Ages",
+        "text": "Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\n---\n2 VP",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight",
+          "Victory"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Dame Molly",
+        "set": "Dark Ages",
+        "text": "+2 Actions\nEach other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Dame Natalie",
+        "set": "Dark Ages",
+        "text": "You may gain a card costing up to $3. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Dame Sylvia",
+        "set": "Dark Ages",
+        "text": "+$2\nEach other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Duke",
+        "set": "Intrigue",
+        "text": "Worth 1 VP per Duchy you have.",
+        "types": [
+          "Victory"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 3
+        },
+        "name": "Enchantress",
+        "set": "Empires",
+        "text": "Until your next turn, the first time each other player plays an Action card on their turn, they get +1 Card and +1 Action instead of following its instructions. At the start of your next turn,\n+2 Cards",
+        "types": [
+          "Action",
+          "Duration",
+          "Attack"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 2
+        },
+        "name": "Farrier",
+        "set": "Cornucopia & Guilds",
+        "text": "+1 Card\n+1 Action\n+1 Buy\n---\nOverpay: +1 Card at the end of this turn per $1 overpaid.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Guildmaster",
+        "set": "Allies",
+        "text": "+$3\nThis turn, when you gain a card, +1 Favor.",
+        "types": [
+          "Action",
+          "Liaison"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Hasty",
+        "set": "Plunder",
+        "text": "When you gain a Hasty card, set it aside, and play it at the start of your next turn.",
+        "types": [
+          "Trait"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Innkeeper",
+        "set": "Allies",
+        "text": "+1 Action\nChoose one: +1 Card; or +3 Cards, then discard 3 cards; or +5 Cards, then discard 6 cards.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Jack of All Trades",
+        "set": "Hinterlands",
+        "text": "Gain a Silver. Look at the top card of your deck; you may discard it. Draw until you have 5 cards in your hand. You may trash a non-Treasure card from your hand.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Knights",
+        "set": "Dark Ages",
+        "text": "Shuffle the Knight pile before each game with it. Keep it face down except for the top card, which is the only one that can be bought or gained.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight",
+          "Randomizer"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Peaceful Cult",
+        "set": "Allies",
+        "text": "At the start of your Buy phase, you may spend any number of Favors to trash that many cards from your hand.",
+        "types": [
+          "Ally"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Replace",
+        "set": "Intrigue",
+        "text": "Trash a card from your hand. Gain a card costing up to $2 more than it. If the gained card is an Action or Treasure, put it onto your deck; if it's a Victory card, each other player gains a Curse.",
+        "types": [
+          "Action",
+          "Attack"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Sir Bailey",
+        "set": "Dark Ages",
+        "text": "+1 Card\n+1 Action\nEach other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Sir Destry",
+        "set": "Dark Ages",
+        "text": "+2 Cards\nEach other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Sir Martin",
+        "set": "Dark Ages",
+        "text": "+2 Buys\nEach other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Sir Michael",
+        "set": "Dark Ages",
+        "text": "Each other player discards down to 3 cards in hand. Each other player reveals the top 2 cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Sir Vander",
+        "set": "Dark Ages",
+        "text": "Each other player reveals the top two cards of their deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this.\n---\nWhen you trash this, gain a Gold.",
+        "types": [
+          "Action",
+          "Attack",
+          "Knight"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 2
+        },
+        "name": "Tax",
+        "set": "Empires",
+        "text": "Add 2 Debt to a Supply pile.\n---\nSetup: Add 1 Debt to each Supply pile. When a player gains a card in their Buy phase, they take the Debt from its pile.",
+        "types": [
+          "Event"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Torturer",
+        "set": "Intrigue",
+        "text": "+3 Cards\nEach other player either discards 2 cards or gains a Curse to their hand, their choice. (They may pick an option they can't do.)",
+        "types": [
+          "Action",
+          "Attack"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Worker's Village",
+        "set": "Prosperity",
+        "text": "+1 Card\n+2 Actions\n+1 Buy",
+        "types": [
+          "Action"
+        ]
+      }
+    ],
+    "log": [
+      {
+        "seq": 0,
+        "text": "game 186587781",
+        "type": "official-game-meta-info"
+      },
+      {
+        "card": "Peaceful Cult",
+        "player": 0,
+        "seq": 1,
+        "text": "Soadandllk818181 gets +1 Favor. (Peaceful Cult)",
+        "type": "official-gets-favor-from"
+      },
+      {
+        "card": "Peaceful Cult",
+        "player": 1,
+        "seq": 2,
+        "text": "AstraDominion gets +1 Favor. (Peaceful Cult)",
+        "type": "official-gets-favor-from"
+      },
+      {
+        "card": "Hasty",
+        "seq": 3,
+        "text": "The Hasty Trait is acquired by Worker's Village.",
+        "type": "official-acquires-trait"
+      },
+      {
+        "player": 0,
+        "seq": 4,
+        "text": "Soadandllk818181 starts with 3 Estate.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 0,
+        "seq": 5,
+        "text": "Soadandllk818181 starts with 7 Copper.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 1,
+        "seq": 6,
+        "text": "AstraDominion starts with 3 Estate.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 1,
+        "seq": 7,
+        "text": "AstraDominion starts with 7 Copper.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 1,
+        "seq": 8,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 9,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 10,
+        "text": "Soadandllk818181 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 11,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 12,
+        "text": "Soadandllk818181 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 13,
+        "text": "AstraDominion draws 3 Copper, 2 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 14,
+        "text": "Soadandllk818181 starts turn 1",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 15,
+        "text": "Soadandllk818181 begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 0,
+        "seq": 16,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 17,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Peaceful Cult",
+        "player": 0,
+        "seq": 18,
+        "text": "Soadandllk818181 spends 1 Favor.",
+        "type": "official-spends-favor"
+      },
+      {
+        "card": "Estate",
+        "player": 0,
+        "seq": 19,
+        "text": "Soadandllk818181 trashes 1 Estate.",
+        "type": "official-trash"
+      },
+      {
+        "player": 0,
+        "seq": 20,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 21,
+        "text": "Soadandllk818181 plays 3 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 0,
+        "seq": 22,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 0,
+        "seq": 23,
+        "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 24,
+        "text": "Soadandllk818181 takes $0, 0 Potions, 1 Debt from Enchantress.",
+        "type": "official-tax-take-debt"
+      },
+      {
+        "player": 0,
+        "seq": 25,
+        "text": "Soadandllk818181 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 26,
+        "text": "AstraDominion starts turn 1",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 27,
+        "text": "AstraDominion begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 1,
+        "seq": 28,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 29,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Peaceful Cult",
+        "player": 1,
+        "seq": 30,
+        "text": "AstraDominion spends 1 Favor.",
+        "type": "official-spends-favor"
+      },
+      {
+        "card": "Estate",
+        "player": 1,
+        "seq": 31,
+        "text": "AstraDominion trashes 1 Estate.",
+        "type": "official-trash"
+      },
+      {
+        "player": 1,
+        "seq": 32,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 33,
+        "text": "AstraDominion plays 3 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 34,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 1,
+        "seq": 35,
+        "text": "AstraDominion buys and gains 1 Enchantress.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 36,
+        "text": "AstraDominion draws 4 Copper, 1 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 37,
+        "text": "Soadandllk818181 starts turn 2",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 38,
+        "text": "Soadandllk818181 begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 0,
+        "seq": 39,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 40,
+        "text": "Soadandllk818181 plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 0,
+        "seq": 41,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 42,
+        "text": "Soadandllk818181 repays 1 debt.",
+        "type": "official-repays-debt"
+      },
+      {
+        "player": 0,
+        "seq": 43,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 0,
+        "seq": 44,
+        "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 45,
+        "text": "Soadandllk818181 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 46,
+        "text": "Soadandllk818181 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 47,
+        "text": "AstraDominion starts turn 2",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 48,
+        "text": "AstraDominion begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 1,
+        "seq": 49,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 50,
+        "text": "AstraDominion plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 51,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 1,
+        "seq": 52,
+        "text": "AstraDominion buys and gains 1 Worker's Village.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 1,
+        "seq": 53,
+        "text": "AstraDominion sets 1 Worker's Village aside.",
+        "type": "official-set-aside"
+      },
+      {
+        "player": 1,
+        "seq": 54,
+        "text": "AstraDominion takes $0, 0 Potions, 1 Debt from Worker's Village.",
+        "type": "official-tax-take-debt"
+      },
+      {
+        "player": 1,
+        "seq": 55,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 56,
+        "text": "AstraDominion draws 4 Copper, 1 Enchantress.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 57,
+        "text": "Soadandllk818181 starts turn 3",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 58,
+        "text": "Soadandllk818181 begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 0,
+        "seq": 59,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 60,
+        "text": "Soadandllk818181 plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 0,
+        "seq": 61,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 0,
+        "seq": 62,
+        "text": "Soadandllk818181 buys and gains 1 Worker's Village.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 0,
+        "seq": 63,
+        "text": "Soadandllk818181 sets 1 Worker's Village aside.",
+        "type": "official-set-aside"
+      },
+      {
+        "player": 0,
+        "seq": 64,
+        "text": "Soadandllk818181 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 65,
+        "text": "AstraDominion starts turn 3",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 66,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 67,
+        "text": "AstraDominion plays 1 Worker's Village. (Hasty)",
+        "type": "official-play-with"
+      },
+      {
+        "card": "Copper",
+        "player": 1,
+        "seq": 68,
+        "text": "AstraDominion draws 1 Copper.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 69,
+        "text": "AstraDominion gets +2 Actions.",
+        "type": "official-gets-actions"
+      },
+      {
+        "player": 1,
+        "seq": 70,
+        "text": "AstraDominion gets +1 Buy.",
+        "type": "official-gets-buy"
+      },
+      {
+        "player": 1,
+        "seq": 71,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 1,
+        "seq": 72,
+        "text": "AstraDominion plays 1 Enchantress.",
+        "type": "official-play"
+      },
+      {
+        "player": 1,
+        "seq": 73,
+        "text": "AstraDominion begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 1,
+        "seq": 74,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 75,
+        "text": "AstraDominion plays 5 Copper. (+$5)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 76,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 77,
+        "text": "AstraDominion repays 1 debt.",
+        "type": "official-repays-debt"
+      },
+      {
+        "player": 1,
+        "seq": 78,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 1,
+        "seq": 79,
+        "text": "AstraDominion buys and gains 1 Worker's Village.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 1,
+        "seq": 80,
+        "text": "AstraDominion sets 1 Worker's Village aside.",
+        "type": "official-set-aside"
+      },
+      {
+        "player": 1,
+        "seq": 81,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 82,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 83,
+        "text": "AstraDominion draws 3 Copper, 2 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 84,
+        "text": "Soadandllk818181 starts turn 4",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 85,
+        "text": "Soadandllk818181 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 86,
+        "text": "Soadandllk818181 plays 1 Worker's Village. (Hasty)",
+        "type": "official-play-with"
+      },
+      {
+        "seq": 87,
+        "text": "Worker's Village is enchanted by Enchantress",
+        "type": "official-play-enchanted"
+      },
+      {
+        "card": "card",
+        "player": 0,
+        "seq": 88,
+        "text": "Soadandllk818181 draws 1 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 89,
+        "text": "Soadandllk818181 gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "player": 0,
+        "seq": 90,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 0,
+        "seq": 91,
+        "text": "Soadandllk818181 plays 1 Enchantress.",
+        "type": "official-play"
+      },
+      {
+        "player": 0,
+        "seq": 92,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 0,
+        "seq": 93,
+        "text": "Soadandllk818181 plays 1 Enchantress.",
+        "type": "official-play"
+      },
+      {
+        "player": 0,
+        "seq": 94,
+        "text": "Soadandllk818181 begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 0,
+        "seq": 95,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 96,
+        "text": "Soadandllk818181 plays 3 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 0,
+        "seq": 97,
+        "text": "Soadandllk818181 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Enchantress",
+        "player": 0,
+        "seq": 98,
+        "text": "Soadandllk818181 buys and gains 1 Enchantress.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 99,
+        "text": "Soadandllk818181 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 100,
+        "text": "Soadandllk818181 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 101,
+        "text": "AstraDominion starts turn 4",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 102,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 103,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 104,
+        "text": "AstraDominion plays 1 Worker's Village. (Hasty)",
+        "type": "official-play-with"
+      },
+      {
+        "seq": 105,
+        "text": "Worker's Village is enchanted by Enchantress",
+        "type": "official-play-enchanted"
+      },
+      {
+        "card": "Copper",
+        "player": 1,
+        "seq": 106,
+        "text": "AstraDominion draws 1 Copper.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 107,
+        "text": "AstraDominion gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "player": 1,
+        "seq": 108,
+        "text": "AstraDominion draws 1 Copper, 1 Worker's Village. (Enchantress)",
+        "type": "official-draw-from"
+      },
+      {
+        "player": 1,
+        "seq": 109,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Worker's Village",
+        "player": 1,
+        "seq": 110,
+        "text": "AstraDominion plays 1 Worker's Village.",
+        "type": "official-play"
+      },
+      {
+        "card": "Copper",
+        "player": 1,
+        "seq": 111,
+        "text": "AstraDominion draws 1 Copper.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 112,
+        "text": "AstraDominion gets +2 Actions.",
+        "type": "official-gets-actions"
+      },
+      {
+        "player": 1,
+        "seq": 113,
+        "text": "AstraDominion gets +1 Buy.",
+        "type": "official-gets-buy"
+      },
+      {
+        "player": 1,
+        "seq": 114,
+        "text": "AstraDominion begins their buy phase.",
+        "type": "official-begins-buyphase"
+      },
+      {
+        "player": 1,
+        "seq": 115,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 116,
+        "text": "AstraDominion plays 6 Copper. (+$6)",
+        "type": "official-play-treasures-for"
+      }
+    ],
+    "card_ratings": "| Card | Rating | Rank | Kind | Edition |\n| --- | ---: | ---: | --- | --- |\n| Torturer | 2.4 | 93/488 | kingdom | current |\n| Knights | 0.4 | 225/488 | kingdom | current |\n| Worker's Village | 3.2 | 53/488 | kingdom | current |\n| Farrier | 4.4 | 23/488 | kingdom | current |\n| Replace | 1.8 | 124/488 | kingdom | current |\n| Enchantress | 0.8 | 185/488 | kingdom | current |\n| Guildmaster | -1.2 | 338/488 | kingdom | current |\n| Duke | -4.4 | 479/488 | kingdom | current |\n| Innkeeper | -1.3 | 343/488 | kingdom | current |\n| Jack of All Trades | -1.0 | 318/488 | kingdom | current |\n| Tax | -2.9 | 89/99 | event-project | current |\n| Peaceful Cult | 3.2 | 2/23 | ally | current |\n| Hasty | 1.2 | 4/15 | trait | current |",
+    "analyst_notes": [
+      "Opening analyst (initial kingdom): Engine crushes money; **Hasty Worker's Village** (sole village) and **Torturer** (sole big draw/attack) are the key bottlenecks. Trash an Estate T1/T2 via starting Favor and mind 1 Tax Debt per pile:"
+    ]
+  }
+}

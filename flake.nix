@@ -22,13 +22,17 @@
       packages.default = pkgs.runCommand "dominion-bench" {} ''
         mkdir -p $out/share/dominion-bench
         cp -r ${./cases} $out/share/dominion-bench/cases
+        cp -r ${./decisions} $out/share/dominion-bench/decisions
+        cp -r ${./decision_bench} $out/share/dominion-bench/decision_bench
         cp -r ${./scripts} $out/share/dominion-bench/scripts
         cp ${./grading.md} $out/share/dominion-bench/grading.md
       '';
 
-      checks.cases = pkgs.runCommand "dominion-bench-cases" {nativeBuildInputs = [pkgs.python3];} ''
+      checks.cases = pkgs.runCommand "dominion-bench-cases" {nativeBuildInputs = [pkgs.python3 pkgs.git];} ''
         cp -r ${self} src && chmod -R u+w src
         DOMINION_ENGINE=${dominion-engine} python3 -I src/scripts/bench.py check
+        python3 -I src/scripts/decision_bench.py check
+        python3 -I -m unittest discover -s src/tests
         touch $out
       '';
 

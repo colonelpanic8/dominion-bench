@@ -157,8 +157,51 @@ Analysts may have seen older sources in training. Prefer cases dated after
 the model's knowledge cutoff when comparing models, and report scores for
 pre- and post-cutoff cases separately.
 
+## Decision-point benchmarks (`decisions/`)
+
+In addition to Turn-0 kingdom analysis (`cases/`), `decision_bench/` captures
+exact mid-game decision points from `dominion-server` `interactions.jsonl`
+archives (`antigravity`, `openai`, `anthropic`, `claude`, `codex`) so playbook
+edits, model swaps, and prompting changes can be A/B tested directly on real
+blunders.
+
+- `decisions/<id>/case.json`: target decision, observed move, tags, and tiered
+  rubric (`best` = 1.0, `acceptable` = 0.5, `blunder` = 0.0).
+- `decisions/<id>/context.json`: exact system prompt, `FileRef` anchors,
+  canonical message/tool prefix strictly before the decision, and structured
+  `agent-view@2` state for history-free (`--mode clean`) replays.
+
+Common commands (via `scripts/decision_bench.py` or `just decisions ...`):
+
+```bash
+# 1. Inspect every decision in an archive
+scripts/decision_bench.py inspect /path/to/archive
+
+# 2. Capture one decision into decisions/<id>/
+scripts/decision_bench.py capture /path/to/archive --decision '#15' \
+  --id arena-2026-12-01-wv-farrier-vs-torturer \
+  --best "Buy Torturer" --blunder "Buy Worker's Village"
+
+# 3. Preview a counterfactual playbook patch diff
+scripts/decision_bench.py show arena-2026-12-01-wv-farrier-vs-torturer \
+  --playbook ~/projects/dominion-playbook --playbook-rev HEAD --diff
+
+# 4. Run multi-sample replays (exact prefix or --mode clean) and compare A/B
+scripts/decision_bench.py run arena-2026-12-01-wv-farrier-vs-torturer \
+  --backend agy --model gemini-4-neon-high --samples 5 --out /tmp/old.json
+scripts/decision_bench.py run arena-2026-12-01-wv-farrier-vs-torturer \
+  --backend agy --model gemini-4-neon-high --samples 5 \
+  --playbook ~/projects/dominion-playbook --playbook-rev HEAD --out /tmp/new.json
+scripts/decision_bench.py compare /tmp/old.json /tmp/new.json
+```
+
+Supported backends: `dry-run`, `openai` (native multi-turn Responses API),
+`anthropic` (native multi-turn Messages API), `claude`, `codex`, and `agy`.
+
 ## Checks
 
-`scripts/bench.py check` validates every case and checks card names against
-dominion-engine. `just check` runs it, with dominion-engine pinned as a flake
-input (`nix flake update dominion-engine` to move it).
+`scripts/bench.py check` validates every kingdom case against dominion-engine,
+`scripts/decision_bench.py check` validates every captured decision case, and
+`python3 -I -m unittest discover -s tests` tests the decision-bench framework.
+`just check` runs all of them plus Nix formatting (`nix flake update
+dominion-engine` moves the pinned card data).
