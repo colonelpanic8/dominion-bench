@@ -311,6 +311,29 @@ class TestDominionExtractors(unittest.TestCase):
             self.assertEqual(len(frefs), 1)
             self.assertEqual(frefs[0].path, "context/strategy.md")
 
+    def test_clean_state_prompt_renders_tokens_and_other_zones(self) -> None:
+        v = _sample_view("d_tokens")
+        v["you"]["tokens"] = {"coffers": 6}
+        v["you"]["otherZones"] = {"tavern": {"count": 2, "known": {"Distant Lands": 2}, "unknown": 0}}
+        v["opponents"][0]["tokens"] = {"coffers": 2}
+        v["opponents"][0]["otherZones"] = {"exile": {"count": 1, "known": {"Province": 1}, "unknown": 0}}
+        case = DecisionCase(
+            id="tokens-test",
+            title="Tokens test",
+            domain="dominion",
+            created_at="2026-12-01T00:00:00Z",
+            system="sys",
+            messages=[Message(role="user", content="hi")],
+            state={"view": v},
+            target=v["decision"],
+            rubric=Rubric(entries=[RubricEntry(match=["Buy Torturer"], tier="best", score=1.0)]),
+        )
+        clean = render_clean_state_prompt(case)
+        self.assertIn('tokens: {"coffers": 6}', clean)
+        self.assertIn("tavern: 2 (2 Distant Lands)", clean)
+        self.assertIn('tokens: {"coffers": 2}', clean)
+        self.assertIn("exile: 1 (Province)", clean)
+
 
 class TestGradingAndProviders(unittest.TestCase):
     def test_normalize_action_and_grading(self) -> None:

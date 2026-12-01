@@ -1015,6 +1015,11 @@ def render_clean_state_prompt(
         f"  discard: {_fmt_zone_counts(you.get('discard'))}",
         f"  owned: {_fmt_zone_counts(you.get('owned'))}",
     ]
+    if you.get("otherZones"):
+        for zname, zdata in sorted(you["otherZones"].items()):
+            lines.append(f"  {zname}: {_fmt_zone_counts(zdata)}")
+    if you.get("tokens"):
+        lines.append(f"  tokens: {json.dumps(you['tokens'])}")
     if you.get("counters"):
         lines.append(f"  counters: {json.dumps(you['counters'])}")
 
@@ -1029,6 +1034,13 @@ def render_clean_state_prompt(
                 f"  owned: {_fmt_zone_counts(opp.get('owned'))}",
             ]
         )
+        if opp.get("otherZones"):
+            for zname, zdata in sorted(opp["otherZones"].items()):
+                lines.append(f"  {zname}: {_fmt_zone_counts(zdata)}")
+        if opp.get("tokens"):
+            lines.append(f"  tokens: {json.dumps(opp['tokens'])}")
+        if opp.get("counters"):
+            lines.append(f"  counters: {json.dumps(opp['counters'])}")
 
     lines.append("")
     lines.append("SUPPLY")
