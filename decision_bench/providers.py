@@ -661,12 +661,24 @@ class AgyCLIBackend:
                 cmd.extend(["--effort", req.effort])
             env = dict(os.environ)
             auth_dir = req.auth_dir or os.environ.get("DOMINION_AGY_AUTH_DIR")
+            default_auth = Path.home() / ".local/state/dominion/antigravity-auth"
+            if not auth_dir and default_auth.exists():
+                auth_dir = str(default_auth)
             if auth_dir:
                 fake_home = work / "home"
-                fake_home.mkdir(parents=True, exist_ok=True)
-                os.symlink(auth_dir, fake_home / ".gemini")
+                gemini_dir = fake_home / ".gemini"
+                cli_dir = gemini_dir / "antigravity-cli"
+                cli_dir.mkdir(parents=True, exist_ok=True)
+                auth_path = Path(auth_dir)
+                for rel in (
+                    "antigravity-cli/antigravity-oauth-token",
+                    "antigravity-cli/installation_id",
+                ):
+                    src = auth_path / rel
+                    if src.exists():
+                        os.symlink(src, gemini_dir / rel)
                 env["HOME"] = str(fake_home)
-                env["GEMINI_HOME"] = str(fake_home / ".gemini")
+                env["GEMINI_HOME"] = str(gemini_dir)
                 env["AGY_ACP_FORCE_FILE_STORAGE"] = "1"
                 env.pop("DBUS_SESSION_BUS_ADDRESS", None)
             stdin_payload = json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"

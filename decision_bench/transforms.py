@@ -15,7 +15,7 @@ from .ir import DecisionCase, FileRef
 def read_repo_file(repo_root: Path, rel_path: str, rev: str | None = None) -> str:
     """Read `rel_path` from `repo_root` (working tree, or a git revision)."""
     clean_rel = rel_path.lstrip("/")
-    if rev is None:
+    if rev is None or rev.upper() in ("WORKTREE", "WORKING", "WT"):
         return (repo_root / clean_rel).read_text(encoding="utf-8")
     proc = subprocess.run(
         ["git", "-C", str(repo_root), "show", f"{rev}:{clean_rel}"],
