@@ -1,0 +1,119 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-12-01-shaman-t11-wv-vs-arena",
+  "title": "Turn 11: Spend Villager to play Wealthy Village over End Actions for 2 Arena VP",
+  "domain": "dominion",
+  "created_at": "2026-12-01T10:30:49Z",
+  "tags": [
+    "arena-overpriority",
+    "villager-usage",
+    "anchoring",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186593590:132563357286540:57:129",
+    "prompt": "You may play Actions Answer from one alternative only: (a) options 0-1; (b) options 2-3.",
+    "kind": "choose",
+    "min": 1,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "play",
+        "card": "Wealthy Village",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Play Wealthy Village",
+        "zone": "hand"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 1,
+        "label": "End Actions"
+      },
+      {
+        "action": "spend-villager",
+        "group": 1,
+        "index": 2,
+        "label": "Use Villager"
+      },
+      {
+        "action": "end-phase",
+        "group": 1,
+        "index": 3,
+        "label": "End Actions"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Play Wealthy Village",
+          "Use Villager"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "End Actions"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "With 6 Villagers banked and 36 rich cards in deck (2 Smithies, 2 Lackeys, 3 Shamans, 4 WVs, Spell Scroll, 7 Loots), spending 1 Villager to play WV digs into big turns (Barge/Province). Ending Actions throws away the turn for 2 Arena VP and a  Lackeys."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186593590",
+    "kingdom": [
+      "Smithy",
+      "Infirmary",
+      "Wealthy Village",
+      "Barge",
+      "Trading Post",
+      "Shaman",
+      "Improve",
+      "Lighthouse",
+      "Souk",
+      "Young Witch",
+      "Lackeys"
+    ],
+    "landscapes": [
+      "Arena",
+      "Cursed"
+    ],
+    "turn": 11,
+    "decision_seq": 52,
+    "source_playbook": {
+      "digest": "af83d65c642e1cc98e4186a6ea77b2474ac89745ba7c0b01d0afd73aad1b1ff0",
+      "path": "/nix/store/0yvczh93lziax77zcp1ds1gjav4dwn0p-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186593590:132563357286540:57:129",
+      "expect": [
+        "End Actions"
+      ],
+      "indices": [
+        1
+      ]
+    },
+    "canonical": "End Actions",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796118133634-a90fc62fa8afcb94"
+  }
+}

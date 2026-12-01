@@ -1,0 +1,288 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-12-01-shaman-t8-barge-vs-wv",
+  "title": "Turn 8 ($5, 2 Buys): Buy Barge over 4th Wealthy Village (Amphora)",
+  "domain": "dominion",
+  "created_at": "2026-12-01T10:30:49Z",
+  "tags": [
+    "draw-vs-village",
+    "loot-overpriority",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186593590:132563357286540:38:87",
+    "prompt": "You may buy cards Answer from one alternative only: (a) options 0-14; (b) options 15-16; (c) options 17-18.",
+    "kind": "choose",
+    "min": 1,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "buy",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Buy Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Silver",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Buy Silver",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Estate",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Buy Estate",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Duchy",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Buy Duchy",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Smithy",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 4,
+        "label": "Buy Smithy",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Trading Post",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 5,
+        "label": "Buy Trading Post",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Lighthouse",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 6,
+        "label": "Buy Lighthouse",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Young Witch",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 7,
+        "label": "Buy Young Witch",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Improve",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 8,
+        "label": "Buy Improve",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Lackeys",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 9,
+        "label": "Buy Lackeys",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Barge",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 10,
+        "label": "Buy Barge",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Souk",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 11,
+        "label": "Buy Souk",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Wealthy Village",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 12,
+        "label": "Buy Wealthy Village",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Infirmary",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 13,
+        "label": "Buy Infirmary",
+        "zone": "pile"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 14,
+        "label": "End Buys"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 15,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "decline",
+        "group": 1,
+        "index": 16,
+        "label": "Select none"
+      },
+      {
+        "action": "select",
+        "group": 2,
+        "index": 17,
+        "label": "Autoplay Treasures"
+      },
+      {
+        "action": "decline",
+        "group": 2,
+        "index": 18,
+        "label": "Select none"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Buy Barge"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "Play Copper",
+          "Autoplay Treasures"
+        ],
+        "tier": "acceptable",
+        "score": 0.5
+      },
+      {
+        "match": [
+          "Buy Wealthy Village",
+          "End Buys"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Deck already owns 3 Wealthy Villages, 4 Villagers, 7 Loots, 4 Shamans, and only 1 Smithy + 2 Lackeys across ~37 cards (heavy Copper/Estate/Curse bloat). Draw is the bottleneck; taking WV #4 for Amphora #2 (and rationalizing Loot denial) skips Barge #1 and flips Endless Chalice to opponent."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186593590",
+    "kingdom": [
+      "Smithy",
+      "Infirmary",
+      "Wealthy Village",
+      "Barge",
+      "Trading Post",
+      "Shaman",
+      "Improve",
+      "Lighthouse",
+      "Souk",
+      "Young Witch",
+      "Lackeys"
+    ],
+    "landscapes": [
+      "Arena",
+      "Cursed"
+    ],
+    "turn": 8,
+    "decision_seq": 33,
+    "source_playbook": {
+      "digest": "af83d65c642e1cc98e4186a6ea77b2474ac89745ba7c0b01d0afd73aad1b1ff0",
+      "path": "/nix/store/0yvczh93lziax77zcp1ds1gjav4dwn0p-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186593590:132563357286540:38:87",
+      "expect": [
+        "Buy Wealthy Village"
+      ],
+      "indices": [
+        12
+      ],
+      "why": "With 3+ distinct Treasures in play, Wealthy Village gives permanent Village #4 plus Curse-free Amphora ($3/+1 Buy Duration), denying Amphora to P1 and pressuring the Wealthy Village pile (down to 6)."
+    },
+    "canonical": "Buy Wealthy Village",
+    "rationale": "With 3+ distinct Treasures in play, Wealthy Village gives permanent Village #4 plus Curse-free Amphora ($3/+1 Buy Duration), denying Amphora to P1 and pressuring the Wealthy Village pile (down to 6).",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796118133634-a90fc62fa8afcb94"
+  }
+}
