@@ -1,0 +1,145 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-11-30-courtyard-t15-fortress-first",
+  "title": "Turn 15 (known Province on top of deck): Play Fortress before Courtyard",
+  "domain": "dominion",
+  "created_at": "2026-12-01T23:33:35Z",
+  "tags": [
+    "topdeck-sequencing",
+    "draw-efficiency",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186554910:95700060403473:2308:235",
+    "prompt": "You may play Actions",
+    "kind": "cards",
+    "min": 0,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "play",
+        "card": "Villa",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Play Villa",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Villa",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Play Villa",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Courtyard",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Play Courtyard",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Fortress",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Play Fortress",
+        "zone": "hand"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 4,
+        "label": "End Actions"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Play Fortress"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "Play Villa"
+        ],
+        "tier": "acceptable",
+        "score": 0.5
+      },
+      {
+        "match": [
+          "Play Courtyard",
+          "End Actions"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Courtyard #3 just topdecked a Province onto the draw pile. Playing Fortress (+1 Card, +2 Actions) first clears the known dead Province so Courtyard #4 draws 3 fresh cards \u2014 never drawing fewer cards, and netting +1 extra fresh card whenever the Courtyard chain stops. Playing Villa first is order-neutral with two Champions in play. Playing Courtyard first immediately redraws the known Province."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186554910",
+    "kingdom": [
+      "Throne Room",
+      "Procession",
+      "Page",
+      "Fortress",
+      "Courtyard",
+      "Odysseys",
+      "Cardinal",
+      "Villa",
+      "Mapmaker",
+      "Bishop"
+    ],
+    "landscapes": [
+      "Foray",
+      "Reckless"
+    ],
+    "turn": 15,
+    "decision_seq": 129,
+    "source_playbook": {
+      "digest": "8471fcbade17b449c46ed504c5457568b712f7e559fb10322bed01dcd4b8d740",
+      "path": "/nix/store/kkdsmrcxg43a92cpcj34lsy659q9ykrv-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186554910:95700060403473:2308:235",
+      "expect": [
+        "Play Courtyard"
+      ],
+      "indices": [
+        2
+      ]
+    },
+    "canonical": "Play Courtyard",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796042033194-802b2e2227325d1b"
+  }
+}

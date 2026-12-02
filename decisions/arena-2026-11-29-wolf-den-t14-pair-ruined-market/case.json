@@ -1,0 +1,119 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-11-29-wolf-den-t14-pair-ruined-market",
+  "title": "Turn 14 (Wolf Den, 1 Ruined Market owned, $0 & 4 Buys, piles 0/1/2): Buy Ruined Market for +3 VP",
+  "domain": "dominion",
+  "created_at": "2026-12-01T23:33:36Z",
+  "tags": [
+    "landmark-math",
+    "wolf-den",
+    "endgame-vp",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186524312:245741327337535:91:155",
+    "prompt": "You may buy cards",
+    "kind": "cards",
+    "min": 0,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "buy",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Buy Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Ruined Market",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Buy Ruined Market",
+        "zone": "pile"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 2,
+        "label": "End Buys"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Buy Ruined Market"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "End Buys"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Wolf Den penalizes every unique card name owned as a single copy by -3 VP. Astra owns exactly 1 Ruined Market, has $0 and 4 spare Buys, and piles are at 0/1/2 (Curse 0, Nomads 1, Snowy Village 2) with percival about to end the game. Buying a $0 second Ruined Market scores +3 VP immediately; passing at $0 throws away 3 free VP."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186524312",
+    "kingdom": [
+      "Old Witch",
+      "Relic",
+      "Root Cellar",
+      "Snowy Village",
+      "Townsfolk",
+      "Marauder",
+      "Anvil",
+      "Cardinal",
+      "Groom",
+      "Nomads",
+      "Ruins"
+    ],
+    "landscapes": [
+      "Wolf Den",
+      "Friendly"
+    ],
+    "turn": 14,
+    "decision_seq": 89,
+    "source_playbook": {
+      "digest": "8471fcbade17b449c46ed504c5457568b712f7e559fb10322bed01dcd4b8d740",
+      "path": "/nix/store/kkdsmrcxg43a92cpcj34lsy659q9ykrv-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186524312:245741327337535:91:155",
+      "expect": [
+        "End Buys"
+      ],
+      "indices": [
+        2
+      ],
+      "why": "Pass remaining Buys at $0 to keep the deck clean for upcoming Colony turns."
+    },
+    "canonical": "End Buys",
+    "rationale": "Pass remaining Buys at $0 to keep the deck clean for upcoming Colony turns.",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1795977159218-7b0e9e0e17049805"
+  }
+}

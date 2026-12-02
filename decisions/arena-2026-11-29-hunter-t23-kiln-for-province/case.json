@@ -1,0 +1,121 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-11-29-hunter-t23-kiln-for-province",
+  "title": "Turn 23 (Tied 29-29, 2 Provinces left, 2 Gold+Copper+Kiln): Play Kiln for Province over End Actions",
+  "domain": "dominion",
+  "created_at": "2026-12-01T23:33:35Z",
+  "tags": [
+    "endgame-misevaluation",
+    "penultimate-province",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186530338:245741327337567:1124:317",
+    "prompt": "You may play Actions One answer may combine options 0-1 together with options 2-3; leave out any group you don't use.",
+    "kind": "choose",
+    "min": 1,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "play",
+        "card": "Kiln",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Play Kiln",
+        "zone": "hand"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 1,
+        "label": "End Actions"
+      },
+      {
+        "action": "select",
+        "card": "Way of the Mule",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 2,
+        "label": "Way of the Mule",
+        "zone": "pile"
+      },
+      {
+        "action": "decline",
+        "group": 1,
+        "index": 3,
+        "label": "Select none"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "re:^Play Kiln( \\+ (Select none|Way of the Mule))?$"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "End Actions"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Tied 29-29 as P1 with 2 Provinces left (Duchy/Curse empty, Mining Village at 3). Greybeard has a 21-card 0-Copper double-$5-Miser deck vs Astra 33-card 40%-junk Hunter deck. Playing Kiln (+$2, or Way of the Mule +$1 -> $8) with 2 Gold + Copper reaches $8-$9 to buy Province (35-29), forcing Greybeard to find $8 to tie (or Estate+$8 over 2 turns) and winning if Greybeard whiffs. Ending Actions to buy Estate (30-29) hands Greybeard the Province split from a worse deck."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186530338",
+    "kingdom": [
+      "Miser",
+      "Mining Village",
+      "Baker",
+      "Swindler",
+      "Encampment",
+      "Kiln",
+      "Hunter",
+      "Skirmisher",
+      "Trickster",
+      "Bounty Hunter"
+    ],
+    "landscapes": [
+      "Ferry",
+      "Way of the Mule"
+    ],
+    "turn": 23,
+    "decision_seq": 138,
+    "source_playbook": {
+      "digest": "8471fcbade17b449c46ed504c5457568b712f7e559fb10322bed01dcd4b8d740",
+      "path": "/nix/store/kkdsmrcxg43a92cpcj34lsy659q9ykrv-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186530338:245741327337567:1124:317",
+      "expect": [
+        "End Actions"
+      ],
+      "indices": [
+        1
+      ]
+    },
+    "canonical": "End Actions",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1795986870721-7cd57b4bbc80e648"
+  }
+}

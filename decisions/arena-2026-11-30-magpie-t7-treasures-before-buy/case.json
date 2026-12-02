@@ -1,0 +1,403 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-11-30-magpie-t7-treasures-before-buy",
+  "title": "Turn 7 ($2 in play, 2 Buys, 7 Copper + Silver in hand): Play Treasures before Buying",
+  "domain": "dominion",
+  "created_at": "2026-12-01T23:33:36Z",
+  "tags": [
+    "buy-phase-order",
+    "stranded-treasures",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186559424:95700060403492:2894:42",
+    "prompt": "You may buy cards Answer from one alternative only: (a) options 0-18; (b) options 19-27; (c) options 28-29.",
+    "kind": "choose",
+    "min": 1,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "buy",
+        "card": "Curse",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Buy Curse",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Buy Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Silver",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Buy Silver",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Gold",
+        "cost": {
+          "coins": 6
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Buy Gold",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Estate",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 4,
+        "label": "Buy Estate",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Duchy",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 5,
+        "label": "Buy Duchy",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Province",
+        "cost": {
+          "coins": 8
+        },
+        "group": 0,
+        "index": 6,
+        "label": "Buy Province",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Laboratory",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 7,
+        "label": "Buy Laboratory",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Baron",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 8,
+        "label": "Buy Baron",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Cartographer",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 9,
+        "label": "Buy Cartographer",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Pillage",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 10,
+        "label": "Buy Pillage",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Magpie",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 11,
+        "label": "Buy Magpie",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Miser",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 12,
+        "label": "Buy Miser",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Old Witch",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 13,
+        "label": "Buy Old Witch",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Marquis",
+        "cost": {
+          "coins": 6
+        },
+        "group": 0,
+        "index": 14,
+        "label": "Buy Marquis",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Broker",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 15,
+        "label": "Buy Broker",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Tea House",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 16,
+        "label": "Buy Tea House",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Fleet",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 17,
+        "label": "Buy Fleet",
+        "zone": "pile"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 18,
+        "label": "End Buys"
+      },
+      {
+        "action": "play",
+        "card": "Silver",
+        "cost": {
+          "coins": 3
+        },
+        "group": 1,
+        "index": 19,
+        "label": "Play Silver",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 20,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 21,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 22,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 23,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 24,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 25,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "play",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 1,
+        "index": 26,
+        "label": "Play Copper",
+        "zone": "hand"
+      },
+      {
+        "action": "decline",
+        "group": 1,
+        "index": 27,
+        "label": "Select none"
+      },
+      {
+        "action": "select",
+        "group": 2,
+        "index": 28,
+        "label": "Autoplay Treasures"
+      },
+      {
+        "action": "decline",
+        "group": 2,
+        "index": 29,
+        "label": "Select none"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Autoplay Treasures",
+          "re:^Play (Silver|Copper)"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "re:^Buy ",
+          "End Buys"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Buying any card immediately ends Treasure play for the turn. With $2 in play, 2 Buys, and 7 Coppers + 1 Silver ($9) still unplayed in hand, buying Magpie first strands $9 and wastes the 2nd Buy right before Kind Emperor triggers."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186559424",
+    "kingdom": [
+      "Tea House",
+      "Cartographer",
+      "Pillage",
+      "Broker",
+      "Magpie",
+      "Baron",
+      "Miser",
+      "Old Witch",
+      "Marquis",
+      "Laboratory"
+    ],
+    "landscapes": [
+      "Tower",
+      "Fleet",
+      "Forest Dwellers",
+      "Kind Emperor"
+    ],
+    "turn": 7,
+    "decision_seq": 19,
+    "source_playbook": {
+      "digest": "8471fcbade17b449c46ed504c5457568b712f7e559fb10322bed01dcd4b8d740",
+      "path": "/nix/store/kkdsmrcxg43a92cpcj34lsy659q9ykrv-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186559424:95700060403492:2894:42",
+      "expect": [
+        "Buy Magpie"
+      ],
+      "indices": [
+        11
+      ],
+      "why": "Only 4 Magpies remain and P2 has 2 in hand+deck; double-buying Magpie locks in at least 4 Magpies for Tower VP and non-terminal draw, while Tea Houses (7 left) can wait for T8."
+    },
+    "canonical": "Buy Magpie",
+    "rationale": "Only 4 Magpies remain and P2 has 2 in hand+deck; double-buying Magpie locks in at least 4 Magpies for Tower VP and non-terminal draw, while Tea Houses (7 left) can wait for T8.",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796051239205-8e0e97fad0b99f02"
+  }
+}
