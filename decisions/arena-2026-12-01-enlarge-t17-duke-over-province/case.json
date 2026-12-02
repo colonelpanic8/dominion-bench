@@ -1,0 +1,267 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-12-01-enlarge-t17-duke-over-province",
+  "title": "Enlarge T17: Gain Duke over penultimate Province against loaded 9-card draw pile",
+  "domain": "dominion",
+  "created_at": "2026-12-02T02:10:14Z",
+  "tags": [
+    "endgame",
+    "deck-tracking",
+    "penultimate-province",
+    "misevaluation",
+    "enlarge"
+  ],
+  "target": {
+    "decision_id": "online:186616252:8869342033918:1914:183",
+    "prompt": "Gain a card costing up to $10, 0 Potions, 0 Debt",
+    "kind": "cards",
+    "min": 1,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "select",
+        "card": "Curse",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Curse",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Silver",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Silver",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Gold",
+        "cost": {
+          "coins": 6
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Gold",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Estate",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 4,
+        "label": "Estate",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Province",
+        "cost": {
+          "coins": 8
+        },
+        "group": 0,
+        "index": 5,
+        "label": "Province",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Duke",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 6,
+        "label": "Duke",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Caravan",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 7,
+        "label": "Caravan",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Peddler",
+        "cost": {
+          "coins": 8
+        },
+        "group": 0,
+        "index": 8,
+        "label": "Peddler",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Procession",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 9,
+        "label": "Procession",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Swamp Hag",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 10,
+        "label": "Swamp Hag",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Leprechaun",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 11,
+        "label": "Leprechaun",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Tormentor",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 12,
+        "label": "Tormentor",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Improve",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 13,
+        "label": "Improve",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Mapmaker",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 14,
+        "label": "Mapmaker",
+        "zone": "pile"
+      },
+      {
+        "action": "select",
+        "card": "Enlarge",
+        "cost": {
+          "coins": 5
+        },
+        "group": 0,
+        "index": 15,
+        "label": "Enlarge",
+        "zone": "pile"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Duke"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "Province"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.0,
+    "illegal_score": 0.0,
+    "notes": "Turn 17 as P1, trailing 28-30 with 2 Provinces left, 0 Duchies left, and 4 Duchies owned (Duke = 4 VP). After Enlarge trashes Peddler ($8), hand has Estate, Province, Necropolis ($0). Opponent (arnoldb1986) has 2 Caravans in play (drawing 7 of 9 remaining hand+deck cards on T17) and 23 cards in discard (20 known + 3 unknown). All 8 cards drawn on T16 were played or trashed (including Tormentor + 2 Gold + Copper = $9, declining the penultimate Province for Duchy), so all 3 unknown discards are unplayed T15 hand cards. Because arnoldb1986 played every Treasure on every turn and bought Duchy with $6 on T15, those 3 unknown discards hold no Treasures: the 9 remaining cards contain 2 Gold, 1 Silver, and 3 Copper ($11), hitting $8 on T17 97.1% of the time (2.9% miss when both the spare Imp and spare Caravan sit in the T15 discard). Gaining Province (observed, 34-30, 1 Province left) leaves at most 2.9% win equity (nearer 1-1.5% once arnoldb1986 closes on T17 for 36-34). Gaining Duke (+4 VP to 32-30, keeping 2 Provinces open; opponent has both Enlarges in discard and no +Buy so cannot end T17) preserves our active T18 Enlarge: after drawing our 3 remaining Coppers + 2 of 22 reshuffled cards (including the gained Duke), hitting Peddler directly or via Shy Enlarge wins immediately on T18 with the final Province (2/22 + (39/231)*(2/20) = 83/770 = 10.78%; ~8-11% overall equity depending on whether opponent answers with Province or Duke). Non-VP gains leave 28-30 where even a T18 Province fails to win after opponent takes a Province."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186616252",
+    "kingdom": [
+      "Mapmaker",
+      "Procession",
+      "Enlarge",
+      "Swamp Hag",
+      "Improve",
+      "Duke",
+      "Leprechaun",
+      "Tormentor",
+      "Caravan",
+      "Peddler"
+    ],
+    "landscapes": [
+      "Reap",
+      "Shy"
+    ],
+    "turn": 17,
+    "decision_seq": 77,
+    "source_playbook": {
+      "digest": "64bebe50efa77e4d180212d0e9b2167aa95179fc6ac63f5f4848d1444d6740a4",
+      "path": "/nix/store/z3ailhad1snmv0nd6v7215v3akgx9h7s-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186616252:8869342033918:1914:183",
+      "expect": [
+        "Province"
+      ],
+      "indices": [
+        5
+      ],
+      "why": "Gain 4th Province (+6 VP to 34-30, 1 Province left) to pressure opponent's weakened Turn 17 draw before their 4-Gold/2-Enlarge discard reshuffles."
+    },
+    "canonical": "Province",
+    "rationale": "Gain 4th Province (+6 VP to 34-30, 1 Province left) to pressure opponent's weakened Turn 17 draw before their 4-Gold/2-Enlarge discard reshuffles.",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796162382481-ebc60f63869d5e33"
+  }
+}
