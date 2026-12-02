@@ -1,0 +1,3558 @@
+{
+  "schema": "decision-bench@1",
+  "system": "You play one assigned seat of Dominion. Play to win using only the dominion MCP tools. Follow dominion/play@1: read your observation, then call step with decision and indices (ordered: top first) or name only when nameAny is true. Give expect with each chosen option's label or card, in index order. step answers and waits for your next decision. When there is no decision for you (WAITING), call wait and continue. Results are text: what changed since your last decision, the text of cards new to you, then your next decision. Finish only at GAME OVER. The initial observation includes the full view and official card reference; use cards with names for more text/current costs or log to reread log entries by seq. state shows the whole game again when needed. Do not refresh after a tool already returned the current view. play_treasures plays every Treasure offered in one call. Say why you buy, gain or trash in step's why instead of before the call, and give plan, standing and read with the step after a NOTES line asks for them. Keep playing this seat for the entire game in this conversation. Never print a JSON action in place of calling a tool. The server supplies your secret seat credentials and binds the bridge to this seat; do not override them or create another game. When a tool rejects a request, correct it using the returned error and open decision. Your working directory is the read-only Dominion playbook. Your clock may already be running. Use the supplied opening budget and any pre-fetched card ratings. Answer LOW TIME immediately. A BRIEF from the game's creator supplies the plan. Read its files and run its lookup commands as needed. Do not delegate, resign, or ask a person for help. OPENING BUDGET: aim to submit your first move within 45 seconds of your first decision. Plan before that decision and during other players' turns, while your clock is not running; call wait when no decision is open. If your bank runs out with a decision open, the harness answers it with the least it allows, so never spend your last seconds thinking. A separate analyst is studying the kingdom; its opening plan reaches you beside a later decision. Do not wait for it. Use any opening plans that fit the current hand and budget. Choose your move from the current legal options. Later strategy notes can arrive between decisions. Keep playing while the analyst works.\n\n# Decisions at the table\n\n**Opening.** Compare the two strongest openings for the actual split. Use the\nSupply, Victory piles and setup effects to judge whether an engine can outscore\na money plan. Identify the standout draw, thinning or attack and what each\nopening does on the first reshuffle, including any terminal collisions. When\nbuying a card with an on-gain effect, count what remains in hand after paying.\nUse known hand counts when supplied. If the next hand is uncertain, give the\ncondition that changes the buy. Revisit the plan after the opponent's opening.\n\n**Clock.** Keep the first plan within the opening budget. With several minutes\nbanked, spend under a minute. With about a minute left, use at most ten seconds.\nAt LOW TIME, make a legal move immediately. Use the card text and any ratings\nalready supplied. Revisit close calls on later turns as the clock permits.\nPlan a sequence once, then play its routine steps promptly. If the desired buy\nis offered directly and Treasure order is immaterial, select the buy.\n\n**Ending a phase.** Before passing, check unused Actions and Buys against the\nplan. Price one more play, including anything it must trash. If a recurring\neffect forces you to trash, name what the next hand can afford to lose. When\nfodder is scarce, spend a spare Buy on a cheap or free card if it can enter\nthe next shuffle and protect something better. Otherwise leave it in the Supply.\n\n**Pile endings.** Before emptying the second pile in a two-player game, check\nwho gets the next opportunity to end it. For their quickest third pile, count the cards left,\nBuys or gains needed, cost after discounts, and points gained by each seat. Compare those requirements with what their deck has shown it\ncan produce. A player ahead now can lose on the points in that last pile. Your game tools are named mcp_dominion_state, mcp_dominion_step, mcp_dominion_wait, mcp_dominion_advise, mcp_dominion_cards, mcp_dominion_log, mcp_dominion_turns, mcp_dominion_play_treasures: call them by these names. Your own wait tool does not wait for the game; mcp_dominion_wait does.",
+  "system_refs": [
+    {
+      "repo": "playbook",
+      "path": "skills/play-game/references/live-decisions.md",
+      "digest": "8471fcbade17b449c46ed504c5457568b712f7e559fb10322bed01dcd4b8d740",
+      "section": "# Decisions at the table",
+      "stop_markers": [
+        "Your game tools are named",
+        "The game's MCP tools"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "You play one assigned seat of Dominion. Play to win using only the dominion MCP tools. Follow dominion/play@1: read your observation, then call step with decision and indices (ordered: top first) or name only when nameAny is true. Give expect with each chosen option's label or card, in index order. step answers and waits for your next decision. When there is no decision for you (WAITING), call wait and continue. Results are text: what changed since your last decision, the text of cards new to you, then your next decision. Finish only at GAME OVER. The initial observation includes the full view and official card reference; use cards with names for more text/current costs or log to reread log entries by seq. state shows the whole game again when needed. Do not refresh after a tool already returned the current view. play_treasures plays every Treasure offered in one call. Say why you buy, gain or trash in step's why instead of before the call, and give plan, standing and read with the step after a NOTES line asks for them. Keep playing this seat for the entire game in this conversation. Never print a JSON action in place of calling a tool. The server supplies your secret seat credentials and binds the bridge to this seat; do not override them or create another game. When a tool rejects a request, correct it using the returned error and open decision. Your working directory is the read-only Dominion playbook. Your clock may already be running. Use the supplied opening budget and any pre-fetched card ratings. Answer LOW TIME immediately. A BRIEF from the game's creator supplies the plan. Read its files and run its lookup commands as needed. Do not delegate, resign, or ask a person for help. OPENING BUDGET: aim to submit your first move within 45 seconds of your first decision. Plan before that decision and during other players' turns, while your clock is not running; call wait when no decision is open. If your bank runs out with a decision open, the harness answers it with the least it allows, so never spend your last seconds thinking. A separate analyst is studying the kingdom; its opening plan reaches you beside a later decision. Do not wait for it. Use any opening plans that fit the current hand and budget. Choose your move from the current legal options. Later strategy notes can arrive between decisions. Keep playing while the analyst works.\n\n# Decisions at the table\n\n**Opening.** Compare the two strongest openings for the actual split. Use the\nSupply, Victory piles and setup effects to judge whether an engine can outscore\na money plan. Identify the standout draw, thinning or attack and what each\nopening does on the first reshuffle, including any terminal collisions. When\nbuying a card with an on-gain effect, count what remains in hand after paying.\nUse known hand counts when supplied. If the next hand is uncertain, give the\ncondition that changes the buy. Revisit the plan after the opponent's opening.\n\n**Clock.** Keep the first plan within the opening budget. With several minutes\nbanked, spend under a minute. With about a minute left, use at most ten seconds.\nAt LOW TIME, make a legal move immediately. Use the card text and any ratings\nalready supplied. Revisit close calls on later turns as the clock permits.\nPlan a sequence once, then play its routine steps promptly. If the desired buy\nis offered directly and Treasure order is immaterial, select the buy.\n\n**Ending a phase.** Before passing, check unused Actions and Buys against the\nplan. Price one more play, including anything it must trash. If a recurring\neffect forces you to trash, name what the next hand can afford to lose. When\nfodder is scarce, spend a spare Buy on a cheap or free card if it can enter\nthe next shuffle and protect something better. Otherwise leave it in the Supply.\n\n**Pile endings.** Before emptying the second pile in a two-player game, check\nwho gets the next opportunity to end it. For their quickest third pile, count the cards left,\nBuys or gains needed, cost after discounts, and points gained by each seat. Compare those requirements with what their deck has shown it\ncan produce. A player ahead now can lose on the points in that last pile. Your game tools are named mcp_dominion_state, mcp_dominion_step, mcp_dominion_wait, mcp_dominion_advise, mcp_dominion_cards, mcp_dominion_log, mcp_dominion_turns, mcp_dominion_play_treasures: call them by these names. Your own wait tool does not wait for the game; mcp_dominion_wait does.\n\nInitial view and card reference:\nSTATUS game dominion.games:186559424, seat 0 of 2, opponents: 1 other seats\nGAME dominion.games:186559424: turn 0, your turn, actions 0, buys 0, coins 0\n\nYOU P1: AstraDominion (3 VP)\n  hand 10 (7 Copper, 3 Estate)\n  deck 0\n  discard 0\n  owns 7 Copper, 3 Estate\n  favors 1\n\nOPPONENT P2: ray999 (3 VP)\n  hand 10 (7 Copper, 3 Estate)\n  deck 0\n  discard 0\n  owns 7 Copper, 3 Estate\n  favors 1\n\nSUPPLY\n  Curse $0 x10\n  Estate $2 x8\n  Duchy $5 x8\n  Province $8 x8\n  Copper $0 x46\n  Silver $3 x40\n  Gold $6 x30\n  Tea House $5 x10\n  Cartographer $5 x10\n  Pillage $5 x10\n  Broker $4 x10\n  Magpie $4 x10\n  Baron $4 x10\n  Miser $4 x10\n  Old Witch $5 x10\n  Marquis $6 x10\n  Laboratory $5 x10\n\nNON-SUPPLY\n  Spoils $0 x15\n\nLANDSCAPES\n  Tower (landmark)\n  Fleet (project) $5\n  Forest Dwellers (ally)\n  Kind Emperor (prophecy) 5 Suns\nTRASH empty\nLOG\n  0: game 186559424\n  1: AstraDominion gets +1 Favor. (Forest Dwellers)\n  2: ray999 gets +1 Favor. (Forest Dwellers)\n  3: AstraDominion starts with 3 Estate.\n  4: AstraDominion starts with 7 Copper.\n  5: ray999 starts with 3 Estate.\n  6: ray999 starts with 7 Copper.\nCARDS\nBaron | Action | $4 | Intrigue +1 Buy You may discard an Estate for +$4. If you don't, gain an Estate.\nBroker | Action - Liaison | $4 | Allies Trash a card from your hand and choose one: +1 Card per $1 it costs; or +1 Action per $1 it costs; or +$1 per $1 it costs; or +1 Favor per $1 it costs.\nCartographer | Action | $5 | Hinterlands +1 Card +1 Action Look at the top 4 cards of your deck. Discard any number of them, then put the rest back in any order.\nFleet | Project | $5 | Renaissance After the game ends, there's an extra round of turns just for players with this.\nForest Dwellers | Ally | $0 | Allies At the start of your turn, you may spend a Favor to look at the top 3 cards of your deck, discard any number and put the rest back in any order.\nKind Emperor | Prophecy | $0 | Rising Sun At the start of your turn, and when you remove the last Sun: Gain an Action to your hand.\nLaboratory | Action | $5 | Base +2 Cards +1 Action\nMagpie | Action | $4 | Adventures +1 Card +1 Action Reveal the top card of your deck. If it's a Treasure, put it into your hand. If it's an Action or Victory card, gain a Magpie.\nMarquis | Action | $6 | Allies +1 Buy +1 Card per card in your hand. Discard down to 10 cards in hand.\nMiser | Action | $4 | Adventures Choose one: Put a Copper from your hand onto your Tavern mat; or +$1 per Copper on your Tavern mat.\nOld Witch | Action - Attack | $5 | Renaissance +3 Cards Each other player gains a Curse and may trash a Curse from their hand.\nPillage | Action - Attack | $5 | Dark Ages Trash this. If you did, gain 2 Spoils, and each other player with 5 or more cards in hand reveals their hand and discards a card that you choose.\nSpoils | Treasure | $0 | Dark Ages $3 When you play this, return it to the Spoils pile. (This is not in the Supply.)\nTea House | Action - Omen | $5 | Rising Sun +1 Sun +1 Card +1 Action +$2\nTower | Landmark | $0 | Empires When scoring, 1 VP per non-Victory card you have from an empty Supply pile.\nWAITING: no decision for you yet; call wait.\n\nPre-fetched card ratings (`python3 data/card-ratings.py`):\n| Card | Rating | Rank | Kind | Edition |\n| --- | ---: | ---: | --- | --- |\n| Tea House | 0.5 | 207/488 | kingdom | current |\n| Cartographer | -3.4 | 455/488 | kingdom | current |\n| Pillage | -5.3 | 485/488 | kingdom | current |\n| Broker | 0.4 | 217/488 | kingdom | current |\n| Magpie | 4.0 | 29/488 | kingdom | current |\n| Baron | -3.1 | 447/488 | kingdom | current |\n| Miser | -4.4 | 480/488 | kingdom | current |\n| Old Witch | 3.4 | 46/488 | kingdom | current |\n| Marquis | 1.3 | 156/488 | kingdom | current |\n| Laboratory | 1.6 | 140/488 | kingdom | current |\n| Tower | 0.7 | 7/21 | landmark | current |\n| Fleet | -1.4 | 72/99 | event-project | current |\n| Forest Dwellers | -0.5 | 12/23 | ally | current |\n| Kind Emperor | 1.4 | 2/15 | prophecy | current |\n\nAverages over all kingdoms, mostly 2-player: a prior, not a verdict. Cards\nwithin about a point are tied; landscapes have their own scale. A high rating\nnever justifies over-buying past your deck's ratios or forcing a card onto a\nboard that breaks it, and a low rating never rules out a card that unlocks a\nloop or fixes a bottleneck here. Where one differs a lot from your view, ask\nwhat usually makes the card strong or weak and what on this board changes that."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_1",
+          "name": "wait",
+          "arguments": {}
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_1",
+          "name": "wait",
+          "content": "GAME dominion.games:186559424: turn 1, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (2 Copper, 3 Estate)\n  deck 5 (5 Copper)\n  gone: hand 10 (7 Copper, 3 Estate)\n  gone: deck 0\nOPPONENT P2: ray999 (3 VP)\n  hand 5 (2 Copper; 3 unknown)\n  deck 5 (2 Copper; 3 unknown)\n  hand+deck hold 10 of: 7 Copper, 3 Estate\n  unlocated 3 Copper, 3 Estate\n  gone: hand 10 (7 Copper, 3 Estate)\n  gone: deck 0\nCLOCK you 2:48 (running) · ray999 3:00 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  7: AstraDominion answered\n  8: ray999 answered\n  9: AstraDominion shuffles their deck.\n  10: ray999 shuffles their deck.\n  11: AstraDominion draws 2 Copper, 3 Estate.\n  12: ray999 draws 5 card.\n  13: AstraDominion starts turn 1\n  14: AstraDominion starts their turn.\nNOTES wanted with your next step: plan.\nDECISION online:186559424:95700060403492:2876:3: You may resolve an effect\n  choose 0-1\n    0: Forest Dwellers: Scout 3 cards\n    1: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_2",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2876:3",
+            "expect": [
+              "Continue"
+            ],
+            "indices": [
+              1
+            ],
+            "plan": "2/5 split: save Favor, pass T1, open Old Witch or Tea House T2, contest Magpies for draw and Tower VP, add Broker/Tea House/Labs to build an engine and control Kind Emperor and piles."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_2",
+          "name": "step",
+          "content": "Opening analyst (initial kingdom): Build a non-terminal engine (Tea House, Laboratory, Magpie) into Kind Emperor; it outscores money. On 4/3, open Magpie/Silver over Broker/Silver for no terminal collision and Tower VP (add Broker earlier if opponent opens Old Witch). On 5/2, open Tea House/pass over Old Witch/pass for reliable $5 reshuffles. Add Broker to thin and fuel Forest Dwellers, plus Marquis for +Buy. Track Suns—never leave 1 Sun for the opponent; claim the 5th Sun yourself. Buy Fleet before the endgame, and count Tower VP and 3-pile threats (Magpie, Tea House, Lab) before emptying piles.\n\nGAME dominion.games:186559424: turn 1, your turn, actions 1, buys 1, coins 0\nCLOCK you 2:52 (running, 0:05 free first) · ray999 3:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  15: AstraDominion answered\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2877:4: You may buy cards Answer from one alternative only: (a) options 0-3; (b) options 4-6; (c) options 7-8. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 2 Copper ($2). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Estate\n    3: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    4: Play Copper\n    5: Play Copper\n    6: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    7: Autoplay Treasures\n    8: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_3",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2877:4",
+            "expect": [
+              "End Buys"
+            ],
+            "indices": [
+              3
+            ],
+            "why": "Passing $2 on 2/5 split; Estate and Copper dilute the deck before our $5 Turn 2."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_3",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 2, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (5 Copper)\n  deck 0\n  discard 5 (2 Copper, 3 Estate)\n  gone: hand 5 (2 Copper, 3 Estate)\n  gone: deck 5 (5 Copper)\n  gone: discard 0\nOPPONENT P2: ray999 (3 VP)\n  hand 5 (3 Copper, 2 Estate)\n  deck 0\n  discard 6 (4 Copper, Estate, Magpie)\n  owns 7 Copper, 3 Estate, Magpie\n  gone: hand 5 (2 Copper; 3 unknown)\n  gone: deck 5 (2 Copper; 3 unknown)\n  gone: discard 0\n  gone: hand+deck hold 10 of: 7 Copper, 3 Estate\n  gone: unlocated 3 Copper, 3 Estate\n  gone: owns 7 Copper, 3 Estate\nSUPPLY (changed) Magpie $4 x9\nCLOCK you 3:06 (running, 0:10 free first) · ray999 3:35 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  16: AstraDominion answered\n  17: AstraDominion draws 5 Copper.\n  18: ray999 starts turn 1\n  19: ray999 starts their turn.\n  20: ray999 answered\n  21: ray999 answered\n  22: ray999 plays 4 Copper. (+$4)\n  23: ray999 answered\n  24: ray999 buys and gains 1 Magpie.\n  25: ray999 draws 5 card.\n  26: AstraDominion starts turn 2\n  27: AstraDominion starts their turn.\nDECISION online:186559424:95700060403492:2878:8: You may resolve an effect\n  choose 0-1\n    0: Forest Dwellers: Scout 3 cards\n    1: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_4",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2878:8",
+            "expect": [
+              "Continue"
+            ],
+            "indices": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_4",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 2, your turn, actions 1, buys 1, coins 0\nCLOCK you 3:12 (running, 0:05 free first) · ray999 3:35 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  28: AstraDominion answered\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2879:9: You may buy cards Answer from one alternative only: (a) options 0-15; (b) options 16-21; (c) options 22-23. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 5 Copper ($5). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Duchy\n    5: Buy Laboratory\n    6: Buy Baron\n    7: Buy Cartographer\n    8: Buy Pillage\n    9: Buy Magpie\n    10: Buy Miser\n    11: Buy Old Witch\n    12: Buy Broker\n    13: Buy Tea House\n    14: Buy Fleet\n    15: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    16: Play Copper\n    17: Play Copper\n    18: Play Copper\n    19: Play Copper\n    20: Play Copper\n    21: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    22: Autoplay Treasures\n    23: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_5",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2879:9",
+            "expect": [
+              "Buy Tea House"
+            ],
+            "indices": [
+              13
+            ],
+            "why": "Opening Tea House over Old Witch for non-terminal +$2 economy, reliable $5 reshuffles without terminal collision, and early Sun progress toward Kind Emperor."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_5",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 3, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, 2 Estate)\n  deck 6 (4 Copper, Estate, Tea House)\n  discard 0\n  owns 7 Copper, 3 Estate, Tea House\n  gone: hand 5 (5 Copper)\n  gone: deck 0\n  gone: discard 5 (2 Copper, 3 Estate)\n  gone: owns 7 Copper, 3 Estate\nOPPONENT P2: ray999 (3 VP)\n  hand 5 (5 unknown)\n  deck 7 (2 Copper; 5 unknown)\n  discard 0\n  hand+deck hold 12 of: 7 Copper, 3 Estate, Magpie, Silver\n  unlocated 5 Copper, 3 Estate, Magpie, Silver\n  owns 7 Copper, 3 Estate, Magpie, Silver\n  gone: hand 5 (3 Copper, 2 Estate)\n  gone: deck 0\n  gone: discard 6 (4 Copper, Estate, Magpie)\n  gone: owns 7 Copper, 3 Estate, Magpie\nSUPPLY (changed) Silver $3 x39, Tea House $5 x9\nCLOCK you 3:23 (running, 0:10 free first) · ray999 4:00 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  29: AstraDominion answered\n  30: AstraDominion plays 5 Copper. (+$5)\n  31: AstraDominion buys and gains 1 Tea House.\n  32: AstraDominion shuffles their deck.\n  33: AstraDominion draws 3 Copper, 2 Estate.\n  34: ray999 starts turn 2\n  35: ray999 starts their turn.\n  36: ray999 answered\n  37: ray999 answered\n  38: ray999 plays 3 Copper. (+$3)\n  39: ray999 answered\n  40: ray999 buys and gains 1 Silver.\n  41: ray999 shuffles their deck.\n  42: ray999 draws 5 card.\n  43: AstraDominion starts turn 3\n  44: AstraDominion starts their turn.\nNOTES wanted with your next step: standing and read.\nDECISION online:186559424:95700060403492:2880:13: You may resolve an effect\n  choose 0-1\n    0: Forest Dwellers: Scout 3 cards\n    1: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_6",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2880:13",
+            "expect": [
+              "Continue"
+            ],
+            "indices": [
+              1
+            ],
+            "read": "2/5 pass and missing Tea House T3 put us behind P2's Magpie/Silver; buying Silver now and using T4's $5-$6 (with Tea House) to contest Magpies or add another Tea House/Broker.",
+            "standing": "behind"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_6",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 3, your turn, actions 1, buys 1, coins 0\nCLOCK you 3:30 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  45: AstraDominion answered\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2881:14: You may buy cards Answer from one alternative only: (a) options 0-4; (b) options 5-8; (c) options 9-10. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 3 Copper ($3). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    5: Play Copper\n    6: Play Copper\n    7: Play Copper\n    8: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    9: Autoplay Treasures\n    10: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_7",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2881:14",
+            "expect": [
+              "Buy Silver"
+            ],
+            "indices": [
+              2
+            ],
+            "why": "Best $3 buy; accelerates economy to $4/$5 and synergizes with Magpie (Treasure drawn to hand)."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_7",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 4, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, Estate, Tea House)\n  deck 1 (Copper)\n  discard 6 (3 Copper, 2 Estate, Silver)\n  owns 7 Copper, 3 Estate, Silver, Tea House\n  gone: hand 5 (3 Copper, 2 Estate)\n  gone: deck 6 (4 Copper, Estate, Tea House)\n  gone: discard 0\n  gone: owns 7 Copper, 3 Estate, Tea House\nOPPONENT P2: ray999 (3 VP)\n  deck 8 (2 Copper; 6 unknown)\n  hand+deck hold 13 of: Broker, 7 Copper, 3 Estate, Magpie, Silver\n  unlocated Broker, 5 Copper, 3 Estate, Magpie, Silver\n  owns Broker, 7 Copper, 3 Estate, Magpie, Silver\n  gone: deck 7 (2 Copper; 5 unknown)\n  gone: hand+deck hold 12 of: 7 Copper, 3 Estate, Magpie, Silver\n  gone: unlocated 5 Copper, 3 Estate, Magpie, Silver\n  gone: owns 7 Copper, 3 Estate, Magpie, Silver\n  gone: favors 1\nSUPPLY (changed) Silver $3 x38, Broker $4 x9\nCLOCK you 3:34 (running, 0:10 free first) · ray999 4:00 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  46: AstraDominion answered\n  47: AstraDominion plays 3 Copper. (+$3)\n  48: AstraDominion buys and gains 1 Silver.\n  49: AstraDominion draws 3 Copper, 1 Estate, 1 Tea House.\n  50: ray999 starts turn 3\n  51: ray999 starts their turn.\n  52: ray999 answered\n  53: ray999 spends 1 Favor.\n  54: ray999 looks at 3 card.\n  55: ray999 answered\n  56: ray999 discards 2 card, 1 Copper.\n  57: ray999 answered\n  58: ray999 plays 1 Silver, 2 Copper. (+$4)\n  59: ray999 answered\n  60: ray999 buys and gains 1 Broker.\n  61: ray999 shuffles their deck.\n  62: ray999 draws 5 card.\n  63: AstraDominion starts turn 4\n  64: AstraDominion starts their turn.\nDECISION online:186559424:95700060403492:2882:19: You may play Actions Answer from one alternative only: (a) options 0-1; (b) options 2-3. End Actions ends this phase, giving up the plays still offered: 1 Tea House.\n  [cards] You may play Actions (choose 0-1)\n    0: Play Tea House\n    1: End Actions\n  [choose] start your turn (choose 0-1)\n    2: Forest Dwellers: Scout 3 cards\n    3: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_8",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2882:19",
+            "expect": [
+              "Play Tea House"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_8",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 4, your turn, actions 1, buys 1, coins 2\nYOU P1: AstraDominion (3 VP)\n  hand 5 (4 Copper, Estate)\n  in play 1 (Tea House)\n  deck 0\n  gone: hand 5 (3 Copper, Estate, Tea House)\n  gone: deck 1 (Copper)\nLANDSCAPES\n  Kind Emperor (prophecy) 4 Suns\n  gone: Kind Emperor (prophecy) 5 Suns\nCLOCK you 3:29 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  65: AstraDominion answered\n  66: AstraDominion plays 1 Tea House.\n  67: AstraDominion draws 1 Copper.\n  68: AstraDominion gets +1 Action.\n  69: AstraDominion gets +$2.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2883:20: You may buy cards Answer from one alternative only: (a) options 0-17; (b) options 18-22; (c) options 23-24. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 4 Copper ($4). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Gold\n    4: Buy Estate\n    5: Buy Duchy\n    6: Buy Laboratory\n    7: Buy Baron\n    8: Buy Cartographer\n    9: Buy Pillage\n    10: Buy Magpie\n    11: Buy Miser\n    12: Buy Old Witch\n    13: Buy Marquis\n    14: Buy Broker\n    15: Buy Tea House\n    16: Buy Fleet\n    17: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    18: Play Copper\n    19: Play Copper\n    20: Play Copper\n    21: Play Copper\n    22: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    23: Autoplay Treasures\n    24: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_9",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2883:20",
+            "expect": [
+              "Buy Marquis"
+            ],
+            "indices": [
+              13
+            ],
+            "why": "With zero terminals and $6, Marquis gives huge draw (+4 cards) plus +Buy to catch up on Magpies/Broker/Tea Houses two at a time next shuffle."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_9",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 5, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, Estate, Silver)\n  deck 8 (4 Copper, 2 Estate, Marquis, Tea House)\n  discard 0\n  owns 7 Copper, 3 Estate, Marquis, Silver, Tea House\n  gone: hand 5 (4 Copper, Estate)\n  gone: in play 1 (Tea House)\n  gone: deck 0\n  gone: discard 6 (3 Copper, 2 Estate, Silver)\n  gone: owns 7 Copper, 3 Estate, Silver, Tea House\nOPPONENT P2: ray999 (3 VP)\n  hand 5 (Copper; 4 unknown)\n  deck 2 (2 unknown)\n  discard 8 (4 Copper, Estate, 3 Magpie)\n  hand+deck hold 7 of: Broker, 3 Copper, 2 Estate, Silver\n  unlocated Broker, 2 Copper, 2 Estate, Silver\n  owns Broker, 7 Copper, 3 Estate, 3 Magpie, Silver\n  gone: hand 5 (5 unknown)\n  gone: deck 8 (2 Copper; 6 unknown)\n  gone: discard 0\n  gone: hand+deck hold 13 of: Broker, 7 Copper, 3 Estate, Magpie, Silver\n  gone: unlocated Broker, 5 Copper, 3 Estate, Magpie, Silver\n  gone: owns Broker, 7 Copper, 3 Estate, Magpie, Silver\nSUPPLY (changed) Magpie $4 x7, Marquis $6 x9\nCLOCK you 3:40 (running, 0:10 free first) · ray999 4:00 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  70: AstraDominion answered\n  71: AstraDominion plays 4 Copper. (+$4)\n  72: AstraDominion buys and gains 1 Marquis.\n  73: AstraDominion shuffles their deck.\n  74: AstraDominion draws 3 Copper, 1 Silver, 1 Estate.\n  75: ray999 starts turn 4\n  76: ray999 starts their turn.\n  77: ray999 answered\n  78: ray999 plays 1 Magpie.\n  79: ray999 draws 1 card.\n  80: ray999 gets +1 Action.\n  81: ray999 reveals 1 Estate.\n  82: ray999 puts 1 Estate back onto their deck.\n  83: ray999 gains 1 Magpie.\n  84: ray999 answered\n  85: ray999 plays 4 Copper. (+$4)\n  86: ray999 answered\n  87: ray999 buys and gains 1 Magpie.\n  88: ray999 draws 5 card.\n  89: AstraDominion starts turn 5\n  90: AstraDominion starts their turn.\nDECISION online:186559424:95700060403492:2884:24: You may resolve an effect\n  choose 0-1\n    0: Forest Dwellers: Scout 3 cards\n    1: Continue",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_10",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2884:24",
+            "expect": [
+              "Forest Dwellers: Scout 3 cards"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_10",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 5, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  deck 5 (3 Copper, Estate, Marquis)\n  looking 3 (Copper, Estate, Tea House)\n  gone: deck 8 (4 Copper, 2 Estate, Marquis, Tea House)\n  gone: favors 1\nCLOCK you 3:21 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  91: AstraDominion answered\n  92: AstraDominion spends 1 Favor.\n  93: AstraDominion looks at 1 Copper, 1 Estate, 1 Tea House.\nDECISION online:186559424:95700060403492:2885:25: Discard any number\n  choose 0-3\n    0: Copper\n    1: Tea House\n    2: Estate",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_11",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2885:25",
+            "expect": [
+              "Copper",
+              "Estate"
+            ],
+            "indices": [
+              0,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_11",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 5, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  deck 6 (3 Copper, Estate, Marquis, Tea House)\n  discard 2 (Copper, Estate)\n  gone: deck 5 (3 Copper, Estate, Marquis)\n  gone: discard 0\n  gone: looking 3 (Copper, Estate, Tea House)\nCLOCK you 3:30 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  94: AstraDominion answered\n  95: AstraDominion discards 1 Copper, 1 Estate.\n  96: AstraDominion topdecks 1 Tea House with Forest Dwellers.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2886:26: You may buy cards Answer from one alternative only: (a) options 0-15; (b) options 16-20; (c) options 21-22. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 1 Silver, 3 Copper ($5). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Estate\n    4: Buy Duchy\n    5: Buy Laboratory\n    6: Buy Baron\n    7: Buy Cartographer\n    8: Buy Pillage\n    9: Buy Magpie\n    10: Buy Miser\n    11: Buy Old Witch\n    12: Buy Broker\n    13: Buy Tea House\n    14: Buy Fleet\n    15: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    16: Play Silver\n    17: Play Copper\n    18: Play Copper\n    19: Play Copper\n    20: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    21: Autoplay Treasures\n    22: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_12",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2886:26",
+            "expect": [
+              "Buy Magpie"
+            ],
+            "indices": [
+              9
+            ],
+            "why": "Contesting the Magpie split urgently (P2 already has 3, 7 left) for non-terminal draw and Tower VP; P2 has no Tea House so a 2nd Tea House can wait until T6/T7."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_12",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 6, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, Marquis, Tea House)\n  deck 1 (Estate)\n  discard 8 (4 Copper, 2 Estate, Magpie, Silver)\n  owns 7 Copper, 3 Estate, Magpie, Marquis, Silver, Tea House\n  gone: hand 5 (3 Copper, Estate, Silver)\n  gone: deck 6 (3 Copper, Estate, Marquis, Tea House)\n  gone: discard 2 (Copper, Estate)\n  gone: owns 7 Copper, 3 Estate, Marquis, Silver, Tea House\nOPPONENT P2: ray999 (2 VP)\n  hand 5 (5 unknown)\n  deck 10 (2 Copper; 8 unknown)\n  discard 0\n  hand+deck hold 15 of: Broker, 7 Copper, 2 Estate, 3 Magpie, Silver, Tea House\n  unlocated Broker, 5 Copper, 2 Estate, 3 Magpie, Silver, Tea House\n  owns Broker, 7 Copper, 2 Estate, 3 Magpie, Silver, Tea House\n  gone: hand 5 (Copper; 4 unknown)\n  gone: deck 2 (2 unknown)\n  gone: discard 8 (4 Copper, Estate, 3 Magpie)\n  gone: hand+deck hold 7 of: Broker, 3 Copper, 2 Estate, Silver\n  gone: unlocated Broker, 2 Copper, 2 Estate, Silver\n  gone: owns Broker, 7 Copper, 3 Estate, 3 Magpie, Silver\nSUPPLY (changed) Tea House $5 x8, Magpie $4 x6\nTRASH Estate\nCLOCK you 3:42 (running, 0:10 free first) · ray999 4:00 (0:05 free first). The running seat spends free time first, then bank.\nLOG\n  97: AstraDominion answered\n  98: AstraDominion plays 1 Silver, 2 Copper. (+$4)\n  99: AstraDominion buys and gains 1 Magpie.\n  100: AstraDominion draws 3 Copper, 1 Marquis, 1 Tea House.\n  101: ray999 starts turn 5\n  102: ray999 starts their turn.\n  103: ray999 answered\n  104: ray999 plays 1 Broker.\n  105: ray999 answered\n  106: ray999 trashes 1 Estate.\n  107: ray999 answered\n  108: ray999 gets +$2.\n  109: ray999 answered\n  110: ray999 plays 1 Silver, 1 Copper. (+$3)\n  111: ray999 answered\n  112: ray999 buys and gains 1 Tea House.\n  113: ray999 shuffles their deck.\n  114: ray999 draws 5 card.\n  115: AstraDominion starts turn 6\n  116: AstraDominion starts their turn.\nNOTES wanted with your next step: standing and read.\nDECISION online:186559424:95700060403492:2887:32: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Marquis, 1 Tea House.\n  choose 0-1\n    0: Play Marquis\n    1: Play Tea House\n    2: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_13",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2887:32",
+            "expect": [
+              "Play Tea House"
+            ],
+            "indices": [
+              1
+            ],
+            "read": "P2 has 3 Magpies, Broker, and Tea House, leading in Magpies and thinning; playing Tea House into Marquis for +4 cards and +Buy to double-buy Magpies and stay competitive in Tower VP and Suns.",
+            "standing": "behind"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_13",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 6, your turn, actions 1, buys 1, coins 2\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, Estate, Marquis)\n  in play 1 (Tea House)\n  deck 0\n  gone: hand 5 (3 Copper, Marquis, Tea House)\n  gone: deck 1 (Estate)\nLANDSCAPES\n  Kind Emperor (prophecy) 3 Suns\n  gone: Kind Emperor (prophecy) 4 Suns\nCLOCK you 3:41 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  117: AstraDominion answered\n  118: AstraDominion plays 1 Tea House.\n  119: AstraDominion draws 1 Estate.\n  120: AstraDominion gets +1 Action.\n  121: AstraDominion gets +$2.\nDECISION online:186559424:95700060403492:2888:33: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Marquis.\n  choose 0-1\n    0: Play Marquis\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_14",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2888:33",
+            "expect": [
+              "Play Marquis"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_14",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 6, your turn, actions 0, buys 2, coins 2\nYOU P1: AstraDominion (3 VP)\n  hand 8 (4 Copper, 3 Estate, Magpie)\n  in play 2 (Marquis, Tea House)\n  deck 4 (3 Copper, Silver)\n  discard 0\n  gone: hand 5 (3 Copper, Estate, Marquis)\n  gone: in play 1 (Tea House)\n  gone: deck 0\n  gone: discard 8 (4 Copper, 2 Estate, Magpie, Silver)\nCLOCK you 3:56 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  122: AstraDominion answered\n  123: AstraDominion plays 1 Marquis.\n  124: AstraDominion gets +1 Buy.\n  125: AstraDominion shuffles their deck.\n  126: AstraDominion draws 1 Copper, 2 Estate, 1 Magpie.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2889:34: You may buy cards Answer from one alternative only: (a) options 0-17; (b) options 18-22; (c) options 23-24. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 4 Copper ($4). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Gold\n    4: Buy Estate\n    5: Buy Duchy\n    6: Buy Laboratory\n    7: Buy Baron\n    8: Buy Cartographer\n    9: Buy Pillage\n    10: Buy Magpie\n    11: Buy Miser\n    12: Buy Old Witch\n    13: Buy Marquis\n    14: Buy Broker\n    15: Buy Tea House\n    16: Buy Fleet\n    17: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    18: Play Copper\n    19: Play Copper\n    20: Play Copper\n    21: Play Copper\n    22: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    23: Autoplay Treasures\n    24: Select none",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_15",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2889:34",
+            "expect": [
+              "Buy Magpie"
+            ],
+            "indices": [
+              10
+            ],
+            "why": "Taking a 2nd Magpie now before P2 chains theirs on T6 (5 left in Supply); our T7 deck guarantees $5 (3 Copper, Silver) to buy our 2nd Tea House next turn."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_15",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 6, your turn, actions 0, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 6 (2 Copper, 3 Estate, Magpie)\n  in play 4 (2 Copper, Marquis, Tea House)\n  discard 1 (Magpie)\n  owns 7 Copper, 3 Estate, 2 Magpie, Marquis, Silver, Tea House\n  gone: hand 8 (4 Copper, 3 Estate, Magpie)\n  gone: in play 2 (Marquis, Tea House)\n  gone: discard 0\n  gone: owns 7 Copper, 3 Estate, Magpie, Marquis, Silver, Tea House\nSUPPLY (changed) Magpie $4 x5\nCLOCK you 3:34 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  127: AstraDominion answered\n  128: AstraDominion plays 2 Copper. (+$2)\n  129: AstraDominion buys and gains 1 Magpie.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2890:35: You may buy cards\n  choose 0-1\n    0: Buy Curse\n    1: Buy Copper\n    2: End Buys",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_16",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2890:35",
+            "expect": [
+              "End Buys"
+            ],
+            "indices": [
+              2
+            ],
+            "why": "Passing leftover $2 buy; neither Copper nor Curse helps our engine."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_16",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 7, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 5 (3 Copper, Magpie, Silver)\n  deck 10 (4 Copper, 3 Estate, Magpie, Marquis, Tea House)\n  discard 0\n  gone: hand 6 (2 Copper, 3 Estate, Magpie)\n  gone: in play 4 (2 Copper, Marquis, Tea House)\n  gone: deck 4 (3 Copper, Silver)\n  gone: discard 1 (Magpie)\nOPPONENT P2: ray999 (2 VP)\n  deck 4 (4 unknown)\n  discard 8 (5 Copper, 2 Magpie, Tea House)\n  hand+deck hold 9 of: Broker, 2 Copper, 2 Estate, 2 Magpie, Silver, Tea House\n  unlocated Broker, 2 Copper, 2 Estate, 2 Magpie, Silver, Tea House\n  owns Broker, 7 Copper, 2 Estate, 4 Magpie, Silver, 2 Tea House\n  gone: deck 10 (2 Copper; 8 unknown)\n  gone: discard 0\n  gone: hand+deck hold 15 of: Broker, 7 Copper, 2 Estate, 3 Magpie, Silver, Tea House\n  gone: unlocated Broker, 5 Copper, 2 Estate, 3 Magpie, Silver, Tea House\n  gone: owns Broker, 7 Copper, 2 Estate, 3 Magpie, Silver, Tea House\nSUPPLY (changed) Tea House $5 x7, Magpie $4 x4\nCLOCK you 3:51 (running, 0:10 free first) · ray999 4:00 (0:06 free first). The running seat spends free time first, then bank.\nLOG\n  130: AstraDominion answered\n  131: AstraDominion shuffles their deck.\n  132: AstraDominion draws 3 Copper, 1 Silver, 1 Magpie.\n  133: ray999 starts turn 6\n  134: ray999 starts their turn.\n  135: ray999 answered\n  136: ray999 plays 1 Magpie.\n  137: ray999 draws 1 card.\n  138: ray999 gets +1 Action.\n  139: ray999 reveals 1 Tea House.\n  140: ray999 puts 1 Tea House back onto their deck.\n  141: ray999 gains 1 Magpie.\n  142: ray999 answered\n  143: ray999 plays 5 Copper. (+$5)\n  144: ray999 answered\n  145: ray999 buys and gains 1 Tea House.\n  146: ray999 draws 5 card.\n  147: AstraDominion starts turn 7\n  148: AstraDominion starts their turn.\nDECISION online:186559424:95700060403492:2891:39: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Magpie.\n  choose 0-1\n    0: Play Magpie\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_17",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2891:39",
+            "expect": [
+              "Play Magpie"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_17",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 7, your turn, actions 1, buys 1, coins 0\nYOU P1: AstraDominion (3 VP)\n  hand 6 (4 Copper, Silver, Tea House)\n  in play 1 (Magpie)\n  deck 8 (3 Copper, 3 Estate, Magpie, Marquis)\n  gone: hand 5 (3 Copper, Magpie, Silver)\n  gone: deck 10 (4 Copper, 3 Estate, Magpie, Marquis, Tea House)\nCLOCK you 3:51 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  149: AstraDominion answered\n  150: AstraDominion plays 1 Magpie.\n  151: AstraDominion draws 1 Tea House.\n  152: AstraDominion gets +1 Action.\n  153: AstraDominion reveals 1 Copper.\n  154: AstraDominion puts 1 Copper into their hand.\nDECISION online:186559424:95700060403492:2892:40: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Tea House.\n  choose 0-1\n    0: Play Tea House\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_18",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2892:40",
+            "expect": [
+              "Play Tea House"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_18",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 7, your turn, actions 1, buys 1, coins 2\nYOU P1: AstraDominion (3 VP)\n  hand 6 (4 Copper, Marquis, Silver)\n  in play 2 (Magpie, Tea House)\n  deck 7 (3 Copper, 3 Estate, Magpie)\n  gone: hand 6 (4 Copper, Silver, Tea House)\n  gone: in play 1 (Magpie)\n  gone: deck 8 (3 Copper, 3 Estate, Magpie, Marquis)\nLANDSCAPES\n  Kind Emperor (prophecy) 2 Suns\n  gone: Kind Emperor (prophecy) 3 Suns\nCLOCK you 3:30 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  155: AstraDominion answered\n  156: AstraDominion plays 1 Tea House.\n  157: AstraDominion draws 1 Marquis.\n  158: AstraDominion gets +1 Action.\n  159: AstraDominion gets +$2.\nDECISION online:186559424:95700060403492:2893:41: You may play Actions End Actions ends this phase, giving up the plays still offered: 1 Marquis.\n  choose 0-1\n    0: Play Marquis\n    1: End Actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "agy_19",
+          "name": "step",
+          "arguments": {
+            "decision": "online:186559424:95700060403492:2893:41",
+            "expect": [
+              "Play Marquis"
+            ],
+            "indices": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_results": [
+        {
+          "call_id": "agy_19",
+          "name": "step",
+          "content": "GAME dominion.games:186559424: turn 7, your turn, actions 0, buys 2, coins 2\nYOU P1: AstraDominion (3 VP)\n  hand 10 (7 Copper, 2 Estate, Silver)\n  in play 3 (Magpie, Marquis, Tea House)\n  deck 2 (Estate, Magpie)\n  gone: hand 6 (4 Copper, Marquis, Silver)\n  gone: in play 2 (Magpie, Tea House)\n  gone: deck 7 (3 Copper, 3 Estate, Magpie)\nCLOCK you 3:44 (running, 0:05 free first) · ray999 4:00 (0:10 free first). The running seat spends free time first, then bank.\nLOG\n  160: AstraDominion answered\n  161: AstraDominion plays 1 Marquis.\n  162: AstraDominion gets +1 Buy.\n  163: AstraDominion draws 3 Copper, 2 Estate.\nNOTES wanted with your next step: why (for a buy, gain or trash).\nDECISION online:186559424:95700060403492:2894:42: You may buy cards Answer from one alternative only: (a) options 0-18; (b) options 19-27; (c) options 28-29. Buying anything ends your Treasure plays for this turn: play the Treasures you want first (play_treasures plays them all). Unplayed Treasures: 1 Silver, 7 Copper ($9). End Buys gives them up too.\n  [cards] You may buy cards (choose 0-1)\n    0: Buy Curse\n    1: Buy Copper\n    2: Buy Silver\n    3: Buy Gold\n    4: Buy Estate\n    5: Buy Duchy\n    6: Buy Province\n    7: Buy Laboratory\n    8: Buy Baron\n    9: Buy Cartographer\n    10: Buy Pillage\n    11: Buy Magpie\n    12: Buy Miser\n    13: Buy Old Witch\n    14: Buy Marquis\n    15: Buy Broker\n    16: Buy Tea House\n    17: Buy Fleet\n    18: End Buys\n  [cards] You may play Treasures (choose 0-1)\n    19: Play Silver\n    20: Play Copper\n    21: Play Copper\n    22: Play Copper\n    23: Play Copper\n    24: Play Copper\n    25: Play Copper\n    26: Play Copper\n    27: Select none\n  [choose] GAME_PLAY_ALL_TREASURES (choose 0-1)\n    28: Autoplay Treasures\n    29: Select none",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "state": {
+    "view": {
+      "decision": {
+        "groups": [
+          {
+            "group": 0,
+            "kind": "cards",
+            "max": 1,
+            "min": 0,
+            "prompt": "You may buy cards"
+          },
+          {
+            "group": 1,
+            "kind": "cards",
+            "max": 1,
+            "min": 0,
+            "prompt": "You may play Treasures"
+          },
+          {
+            "group": 2,
+            "kind": "choose",
+            "max": 1,
+            "min": 0,
+            "prompt": "GAME_PLAY_ALL_TREASURES"
+          }
+        ],
+        "id": "online:186559424:95700060403492:2894:42",
+        "kind": "choose",
+        "nameAny": false,
+        "options": [
+          {
+            "action": "buy",
+            "card": "Curse",
+            "cost": {
+              "coins": 0
+            },
+            "group": 0,
+            "index": 0,
+            "label": "Buy Curse",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 0,
+            "index": 1,
+            "label": "Buy Copper",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Silver",
+            "cost": {
+              "coins": 3
+            },
+            "group": 0,
+            "index": 2,
+            "label": "Buy Silver",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Gold",
+            "cost": {
+              "coins": 6
+            },
+            "group": 0,
+            "index": 3,
+            "label": "Buy Gold",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Estate",
+            "cost": {
+              "coins": 2
+            },
+            "group": 0,
+            "index": 4,
+            "label": "Buy Estate",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Duchy",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 5,
+            "label": "Buy Duchy",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Province",
+            "cost": {
+              "coins": 8
+            },
+            "group": 0,
+            "index": 6,
+            "label": "Buy Province",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Laboratory",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 7,
+            "label": "Buy Laboratory",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Baron",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 8,
+            "label": "Buy Baron",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Cartographer",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 9,
+            "label": "Buy Cartographer",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Pillage",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 10,
+            "label": "Buy Pillage",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Magpie",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 11,
+            "label": "Buy Magpie",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Miser",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 12,
+            "label": "Buy Miser",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Old Witch",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 13,
+            "label": "Buy Old Witch",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Marquis",
+            "cost": {
+              "coins": 6
+            },
+            "group": 0,
+            "index": 14,
+            "label": "Buy Marquis",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Broker",
+            "cost": {
+              "coins": 4
+            },
+            "group": 0,
+            "index": 15,
+            "label": "Buy Broker",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Tea House",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 16,
+            "label": "Buy Tea House",
+            "zone": "pile"
+          },
+          {
+            "action": "buy",
+            "card": "Fleet",
+            "cost": {
+              "coins": 5
+            },
+            "group": 0,
+            "index": 17,
+            "label": "Buy Fleet",
+            "zone": "pile"
+          },
+          {
+            "action": "end-phase",
+            "group": 0,
+            "index": 18,
+            "label": "End Buys"
+          },
+          {
+            "action": "play",
+            "card": "Silver",
+            "cost": {
+              "coins": 3
+            },
+            "group": 1,
+            "index": 19,
+            "label": "Play Silver",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 20,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 21,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 22,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 23,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 24,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 25,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "play",
+            "card": "Copper",
+            "cost": {
+              "coins": 0
+            },
+            "group": 1,
+            "index": 26,
+            "label": "Play Copper",
+            "zone": "hand"
+          },
+          {
+            "action": "decline",
+            "group": 1,
+            "index": 27,
+            "label": "Select none"
+          },
+          {
+            "action": "select",
+            "group": 2,
+            "index": 28,
+            "label": "Autoplay Treasures"
+          },
+          {
+            "action": "decline",
+            "group": 2,
+            "index": 29,
+            "label": "Select none"
+          }
+        ],
+        "ordered": false,
+        "player": 0,
+        "prompt": "You may buy cards Answer from one alternative only: (a) options 0-18; (b) options 19-27; (c) options 28-29.",
+        "purpose": "either"
+      },
+      "game": {
+        "id": "dominion.games:186559424",
+        "kingdom": [
+          "Tea House",
+          "Cartographer",
+          "Pillage",
+          "Broker",
+          "Magpie",
+          "Baron",
+          "Miser",
+          "Old Witch",
+          "Marquis",
+          "Laboratory"
+        ],
+        "landscapes": [
+          "Tower",
+          "Fleet",
+          "Forest Dwellers",
+          "Kind Emperor"
+        ],
+        "running": true
+      },
+      "landscapes": [
+        {
+          "card": "Tower",
+          "kind": "landmark",
+          "types": [
+            "Landmark"
+          ]
+        },
+        {
+          "card": "Fleet",
+          "cost": {
+            "coins": 5
+          },
+          "kind": "project",
+          "types": [
+            "Project"
+          ]
+        },
+        {
+          "card": "Forest Dwellers",
+          "kind": "ally",
+          "types": [
+            "Ally"
+          ]
+        },
+        {
+          "card": "Kind Emperor",
+          "kind": "prophecy",
+          "suns": 2,
+          "types": [
+            "Prophecy"
+          ]
+        }
+      ],
+      "nonSupply": [
+        {
+          "card": "Spoils",
+          "cost": {
+            "coins": 0
+          },
+          "count": 15,
+          "types": [
+            "Treasure"
+          ]
+        }
+      ],
+      "opponents": [
+        {
+          "counters": {},
+          "deck": {
+            "count": 4,
+            "known": {},
+            "orderKnown": false,
+            "unknown": 4
+          },
+          "discard": {
+            "count": 8,
+            "known": {
+              "Copper": 5,
+              "Magpie": 2,
+              "Tea House": 1
+            },
+            "unknown": 0
+          },
+          "hand": {
+            "count": 5,
+            "known": {},
+            "unknown": 5
+          },
+          "inPlay": {
+            "count": 0,
+            "known": {},
+            "unknown": 0
+          },
+          "index": 1,
+          "name": "ray999",
+          "otherZones": {},
+          "owned": {
+            "known": {
+              "Broker": 1,
+              "Copper": 7,
+              "Estate": 2,
+              "Magpie": 4,
+              "Silver": 1,
+              "Tea House": 2
+            },
+            "unknown": 0
+          },
+          "uncertain": [
+            {
+              "candidates": {
+                "Broker": 1,
+                "Copper": 2,
+                "Estate": 2,
+                "Magpie": 2,
+                "Silver": 1,
+                "Tea House": 1
+              },
+              "count": 9,
+              "outside": 0,
+              "zones": [
+                "hand",
+                "deck"
+              ]
+            }
+          ],
+          "unlocated": {
+            "Broker": 1,
+            "Copper": 2,
+            "Estate": 2,
+            "Magpie": 2,
+            "Silver": 1,
+            "Tea House": 1
+          },
+          "vp": 2
+        }
+      ],
+      "schema": "dominion/agent-view@2",
+      "seat": 0,
+      "sinceLastDecision": [
+        {
+          "seq": 0,
+          "text": "game 186559424",
+          "type": "official-game-meta-info"
+        },
+        {
+          "card": "Forest Dwellers",
+          "player": 0,
+          "seq": 1,
+          "text": "AstraDominion gets +1 Favor. (Forest Dwellers)",
+          "type": "official-gets-favor-from"
+        },
+        {
+          "card": "Forest Dwellers",
+          "player": 1,
+          "seq": 2,
+          "text": "ray999 gets +1 Favor. (Forest Dwellers)",
+          "type": "official-gets-favor-from"
+        },
+        {
+          "player": 0,
+          "seq": 3,
+          "text": "AstraDominion starts with 3 Estate.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 0,
+          "seq": 4,
+          "text": "AstraDominion starts with 7 Copper.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 1,
+          "seq": 5,
+          "text": "ray999 starts with 3 Estate.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 1,
+          "seq": 6,
+          "text": "ray999 starts with 7 Copper.",
+          "type": "official-starts-with"
+        },
+        {
+          "player": 0,
+          "seq": 7,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 8,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 9,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 10,
+          "text": "ray999 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 11,
+          "text": "AstraDominion draws 2 Copper, 3 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 12,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 13,
+          "text": "AstraDominion starts turn 1",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 14,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 15,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 16,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 17,
+          "text": "AstraDominion draws 5 Copper.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 18,
+          "text": "ray999 starts turn 1",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 19,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 20,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 21,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 22,
+          "text": "ray999 plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 23,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 24,
+          "text": "ray999 buys and gains 1 Magpie.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 25,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 26,
+          "text": "AstraDominion starts turn 2",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 27,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 28,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 29,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 30,
+          "text": "AstraDominion plays 5 Copper. (+$5)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "card": "Tea House",
+          "player": 0,
+          "seq": 31,
+          "text": "AstraDominion buys and gains 1 Tea House.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 32,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 33,
+          "text": "AstraDominion draws 3 Copper, 2 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 34,
+          "text": "ray999 starts turn 2",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 35,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 36,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 37,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 38,
+          "text": "ray999 plays 3 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 39,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Silver",
+          "player": 1,
+          "seq": 40,
+          "text": "ray999 buys and gains 1 Silver.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 41,
+          "text": "ray999 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 42,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 43,
+          "text": "AstraDominion starts turn 3",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 44,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 45,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 46,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 47,
+          "text": "AstraDominion plays 3 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "card": "Silver",
+          "player": 0,
+          "seq": 48,
+          "text": "AstraDominion buys and gains 1 Silver.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 49,
+          "text": "AstraDominion draws 3 Copper, 1 Estate, 1 Tea House.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 50,
+          "text": "ray999 starts turn 3",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 51,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 52,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Forest Dwellers",
+          "player": 1,
+          "seq": 53,
+          "text": "ray999 spends 1 Favor.",
+          "type": "official-spends-favor"
+        },
+        {
+          "player": 1,
+          "seq": 54,
+          "text": "ray999 looks at 3 card.",
+          "type": "official-look-at"
+        },
+        {
+          "player": 1,
+          "seq": 55,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 56,
+          "text": "ray999 discards 2 card, 1 Copper.",
+          "type": "official-discard"
+        },
+        {
+          "player": 1,
+          "seq": 57,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 58,
+          "text": "ray999 plays 1 Silver, 2 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 59,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Broker",
+          "player": 1,
+          "seq": 60,
+          "text": "ray999 buys and gains 1 Broker.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 61,
+          "text": "ray999 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 62,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 63,
+          "text": "AstraDominion starts turn 4",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 64,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 65,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Tea House",
+          "player": 0,
+          "seq": 66,
+          "text": "AstraDominion plays 1 Tea House.",
+          "type": "official-play"
+        },
+        {
+          "card": "Copper",
+          "player": 0,
+          "seq": 67,
+          "text": "AstraDominion draws 1 Copper.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 68,
+          "text": "AstraDominion gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "player": 0,
+          "seq": 69,
+          "text": "AstraDominion gets +$2.",
+          "type": "official-gets-coins"
+        },
+        {
+          "player": 0,
+          "seq": 70,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 71,
+          "text": "AstraDominion plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "card": "Marquis",
+          "player": 0,
+          "seq": 72,
+          "text": "AstraDominion buys and gains 1 Marquis.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 73,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 74,
+          "text": "AstraDominion draws 3 Copper, 1 Silver, 1 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 75,
+          "text": "ray999 starts turn 4",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 76,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 77,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 78,
+          "text": "ray999 plays 1 Magpie.",
+          "type": "official-play"
+        },
+        {
+          "card": "card",
+          "player": 1,
+          "seq": 79,
+          "text": "ray999 draws 1 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 80,
+          "text": "ray999 gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "card": "Estate",
+          "player": 1,
+          "seq": 81,
+          "text": "ray999 reveals 1 Estate.",
+          "type": "official-reveal"
+        },
+        {
+          "card": "Estate",
+          "player": 1,
+          "seq": 82,
+          "text": "ray999 puts 1 Estate back onto their deck.",
+          "type": "official-back-on-deck"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 83,
+          "text": "ray999 gains 1 Magpie.",
+          "type": "official-gain"
+        },
+        {
+          "player": 1,
+          "seq": 84,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 85,
+          "text": "ray999 plays 4 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 86,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 87,
+          "text": "ray999 buys and gains 1 Magpie.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 88,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 89,
+          "text": "AstraDominion starts turn 5",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 90,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 91,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Forest Dwellers",
+          "player": 0,
+          "seq": 92,
+          "text": "AstraDominion spends 1 Favor.",
+          "type": "official-spends-favor"
+        },
+        {
+          "player": 0,
+          "seq": 93,
+          "text": "AstraDominion looks at 1 Copper, 1 Estate, 1 Tea House.",
+          "type": "official-look-at"
+        },
+        {
+          "player": 0,
+          "seq": 94,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 95,
+          "text": "AstraDominion discards 1 Copper, 1 Estate.",
+          "type": "official-discard"
+        },
+        {
+          "player": 0,
+          "seq": 96,
+          "text": "AstraDominion topdecks 1 Tea House with Forest Dwellers.",
+          "type": "official-topdeck-with"
+        },
+        {
+          "player": 0,
+          "seq": 97,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 98,
+          "text": "AstraDominion plays 1 Silver, 2 Copper. (+$4)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "card": "Magpie",
+          "player": 0,
+          "seq": 99,
+          "text": "AstraDominion buys and gains 1 Magpie.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 100,
+          "text": "AstraDominion draws 3 Copper, 1 Marquis, 1 Tea House.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 101,
+          "text": "ray999 starts turn 5",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 102,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 103,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Broker",
+          "player": 1,
+          "seq": 104,
+          "text": "ray999 plays 1 Broker.",
+          "type": "official-play"
+        },
+        {
+          "player": 1,
+          "seq": 105,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Estate",
+          "player": 1,
+          "seq": 106,
+          "text": "ray999 trashes 1 Estate.",
+          "type": "official-trash"
+        },
+        {
+          "player": 1,
+          "seq": 107,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 108,
+          "text": "ray999 gets +$2.",
+          "type": "official-gets-coins"
+        },
+        {
+          "player": 1,
+          "seq": 109,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 110,
+          "text": "ray999 plays 1 Silver, 1 Copper. (+$3)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 111,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Tea House",
+          "player": 1,
+          "seq": 112,
+          "text": "ray999 buys and gains 1 Tea House.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 113,
+          "text": "ray999 shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 1,
+          "seq": 114,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 115,
+          "text": "AstraDominion starts turn 6",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 116,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 117,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Tea House",
+          "player": 0,
+          "seq": 118,
+          "text": "AstraDominion plays 1 Tea House.",
+          "type": "official-play"
+        },
+        {
+          "card": "Estate",
+          "player": 0,
+          "seq": 119,
+          "text": "AstraDominion draws 1 Estate.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 120,
+          "text": "AstraDominion gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "player": 0,
+          "seq": 121,
+          "text": "AstraDominion gets +$2.",
+          "type": "official-gets-coins"
+        },
+        {
+          "player": 0,
+          "seq": 122,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Marquis",
+          "player": 0,
+          "seq": 123,
+          "text": "AstraDominion plays 1 Marquis.",
+          "type": "official-play"
+        },
+        {
+          "player": 0,
+          "seq": 124,
+          "text": "AstraDominion gets +1 Buy.",
+          "type": "official-gets-buy"
+        },
+        {
+          "player": 0,
+          "seq": 125,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 126,
+          "text": "AstraDominion draws 1 Copper, 2 Estate, 1 Magpie.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 127,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 128,
+          "text": "AstraDominion plays 2 Copper. (+$2)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "card": "Magpie",
+          "player": 0,
+          "seq": 129,
+          "text": "AstraDominion buys and gains 1 Magpie.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 0,
+          "seq": 130,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "player": 0,
+          "seq": 131,
+          "text": "AstraDominion shuffles their deck.",
+          "type": "official-shuffles"
+        },
+        {
+          "player": 0,
+          "seq": 132,
+          "text": "AstraDominion draws 3 Copper, 1 Silver, 1 Magpie.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 133,
+          "text": "ray999 starts turn 6",
+          "type": "turn-start"
+        },
+        {
+          "player": 1,
+          "seq": 134,
+          "text": "ray999 starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 1,
+          "seq": 135,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 136,
+          "text": "ray999 plays 1 Magpie.",
+          "type": "official-play"
+        },
+        {
+          "card": "card",
+          "player": 1,
+          "seq": 137,
+          "text": "ray999 draws 1 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 1,
+          "seq": 138,
+          "text": "ray999 gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "card": "Tea House",
+          "player": 1,
+          "seq": 139,
+          "text": "ray999 reveals 1 Tea House.",
+          "type": "official-reveal"
+        },
+        {
+          "card": "Tea House",
+          "player": 1,
+          "seq": 140,
+          "text": "ray999 puts 1 Tea House back onto their deck.",
+          "type": "official-back-on-deck"
+        },
+        {
+          "card": "Magpie",
+          "player": 1,
+          "seq": 141,
+          "text": "ray999 gains 1 Magpie.",
+          "type": "official-gain"
+        },
+        {
+          "player": 1,
+          "seq": 142,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "player": 1,
+          "seq": 143,
+          "text": "ray999 plays 5 Copper. (+$5)",
+          "type": "official-play-treasures-for"
+        },
+        {
+          "player": 1,
+          "seq": 144,
+          "text": "ray999 answered",
+          "type": "decision"
+        },
+        {
+          "card": "Tea House",
+          "player": 1,
+          "seq": 145,
+          "text": "ray999 buys and gains 1 Tea House.",
+          "type": "official-buy-and-gain"
+        },
+        {
+          "player": 1,
+          "seq": 146,
+          "text": "ray999 draws 5 card.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 147,
+          "text": "AstraDominion starts turn 7",
+          "type": "turn-start"
+        },
+        {
+          "player": 0,
+          "seq": 148,
+          "text": "AstraDominion starts their turn.",
+          "type": "official-starts-turn"
+        },
+        {
+          "player": 0,
+          "seq": 149,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Magpie",
+          "player": 0,
+          "seq": 150,
+          "text": "AstraDominion plays 1 Magpie.",
+          "type": "official-play"
+        },
+        {
+          "card": "Tea House",
+          "player": 0,
+          "seq": 151,
+          "text": "AstraDominion draws 1 Tea House.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 152,
+          "text": "AstraDominion gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "card": "Copper",
+          "player": 0,
+          "seq": 153,
+          "text": "AstraDominion reveals 1 Copper.",
+          "type": "official-reveal"
+        },
+        {
+          "card": "Copper",
+          "player": 0,
+          "seq": 154,
+          "text": "AstraDominion puts 1 Copper into their hand.",
+          "type": "official-put-in-hand"
+        },
+        {
+          "player": 0,
+          "seq": 155,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Tea House",
+          "player": 0,
+          "seq": 156,
+          "text": "AstraDominion plays 1 Tea House.",
+          "type": "official-play"
+        },
+        {
+          "card": "Marquis",
+          "player": 0,
+          "seq": 157,
+          "text": "AstraDominion draws 1 Marquis.",
+          "type": "official-draw"
+        },
+        {
+          "player": 0,
+          "seq": 158,
+          "text": "AstraDominion gets +1 Action.",
+          "type": "official-gets-action"
+        },
+        {
+          "player": 0,
+          "seq": 159,
+          "text": "AstraDominion gets +$2.",
+          "type": "official-gets-coins"
+        },
+        {
+          "player": 0,
+          "seq": 160,
+          "text": "AstraDominion answered",
+          "type": "decision"
+        },
+        {
+          "card": "Marquis",
+          "player": 0,
+          "seq": 161,
+          "text": "AstraDominion plays 1 Marquis.",
+          "type": "official-play"
+        },
+        {
+          "player": 0,
+          "seq": 162,
+          "text": "AstraDominion gets +1 Buy.",
+          "type": "official-gets-buy"
+        },
+        {
+          "player": 0,
+          "seq": 163,
+          "text": "AstraDominion draws 3 Copper, 2 Estate.",
+          "type": "official-draw"
+        }
+      ],
+      "spectating": false,
+      "supply": [
+        {
+          "card": "Curse",
+          "cost": {
+            "coins": 0
+          },
+          "count": 10,
+          "types": [
+            "Curse"
+          ]
+        },
+        {
+          "card": "Estate",
+          "cost": {
+            "coins": 2
+          },
+          "count": 8,
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Duchy",
+          "cost": {
+            "coins": 5
+          },
+          "count": 8,
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Province",
+          "cost": {
+            "coins": 8
+          },
+          "count": 8,
+          "types": [
+            "Victory"
+          ]
+        },
+        {
+          "card": "Copper",
+          "cost": {
+            "coins": 0
+          },
+          "count": 46,
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Silver",
+          "cost": {
+            "coins": 3
+          },
+          "count": 38,
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Gold",
+          "cost": {
+            "coins": 6
+          },
+          "count": 30,
+          "types": [
+            "Treasure"
+          ]
+        },
+        {
+          "card": "Tea House",
+          "cost": {
+            "coins": 5
+          },
+          "count": 7,
+          "kingdom": true,
+          "types": [
+            "Action",
+            "Omen"
+          ]
+        },
+        {
+          "card": "Cartographer",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Pillage",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action",
+            "Attack"
+          ]
+        },
+        {
+          "card": "Broker",
+          "cost": {
+            "coins": 4
+          },
+          "count": 9,
+          "kingdom": true,
+          "types": [
+            "Action",
+            "Liaison"
+          ]
+        },
+        {
+          "card": "Magpie",
+          "cost": {
+            "coins": 4
+          },
+          "count": 4,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Baron",
+          "cost": {
+            "coins": 4
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Miser",
+          "cost": {
+            "coins": 4
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Old Witch",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action",
+            "Attack"
+          ]
+        },
+        {
+          "card": "Marquis",
+          "cost": {
+            "coins": 6
+          },
+          "count": 9,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        },
+        {
+          "card": "Laboratory",
+          "cost": {
+            "coins": 5
+          },
+          "count": 10,
+          "kingdom": true,
+          "types": [
+            "Action"
+          ]
+        }
+      ],
+      "trash": {
+        "count": 1,
+        "known": {
+          "Estate": 1
+        },
+        "unknown": 0
+      },
+      "turn": {
+        "actions": 0,
+        "activePlayer": "AstraDominion",
+        "buys": 2,
+        "coins": 2,
+        "number": 7,
+        "phase": null,
+        "player": 0,
+        "potions": 0,
+        "yourTurn": true
+      },
+      "you": {
+        "counters": {},
+        "deck": {
+          "count": 2,
+          "known": {
+            "Estate": 1,
+            "Magpie": 1
+          },
+          "orderKnown": false,
+          "unknown": 0
+        },
+        "discard": {
+          "count": 0,
+          "known": {},
+          "unknown": 0
+        },
+        "hand": {
+          "count": 10,
+          "known": {
+            "Copper": 7,
+            "Estate": 2,
+            "Silver": 1
+          },
+          "unknown": 0
+        },
+        "inPlay": {
+          "count": 3,
+          "known": {
+            "Magpie": 1,
+            "Marquis": 1,
+            "Tea House": 1
+          },
+          "unknown": 0
+        },
+        "index": 0,
+        "name": "AstraDominion",
+        "otherZones": {},
+        "owned": {
+          "known": {
+            "Copper": 7,
+            "Estate": 3,
+            "Magpie": 2,
+            "Marquis": 1,
+            "Silver": 1,
+            "Tea House": 1
+          },
+          "unknown": 0
+        },
+        "uncertain": [],
+        "vp": 3
+      }
+    },
+    "clock": {
+      "free": [
+        4998,
+        10000
+      ],
+      "left": [
+        223947,
+        240000
+      ],
+      "running": 0
+    },
+    "glossary": [
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Baron",
+        "set": "Intrigue",
+        "text": "+1 Buy\nYou may discard an Estate for +$4. If you don't, gain an Estate.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Broker",
+        "set": "Allies",
+        "text": "Trash a card from your hand and choose one:\n+1 Card per $1 it costs; or +1 Action per $1 it costs; or +$1 per $1 it costs; or +1 Favor per $1 it costs.",
+        "types": [
+          "Action",
+          "Liaison"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Cartographer",
+        "set": "Hinterlands",
+        "text": "+1 Card\n+1 Action\nLook at the top 4 cards of your deck. Discard any number of them, then put the rest back in any order.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Fleet",
+        "set": "Renaissance",
+        "text": "After the game ends, there's an extra round of turns just for players with this.",
+        "types": [
+          "Project"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Forest Dwellers",
+        "set": "Allies",
+        "text": "At the start of your turn, you may spend a Favor to look at the top 3 cards of your deck, discard any number and put the rest back in any order.",
+        "types": [
+          "Ally"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Kind Emperor",
+        "set": "Rising Sun",
+        "text": "At the start of your turn, and when you remove the last Sun: Gain an Action to your hand.",
+        "types": [
+          "Prophecy"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Laboratory",
+        "set": "Base",
+        "text": "+2 Cards\n+1 Action",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Magpie",
+        "set": "Adventures",
+        "text": "+1 Card\n+1 Action\nReveal the top card of your deck. If it's a Treasure, put it into your hand. If it's an Action or Victory card, gain a Magpie.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 6
+        },
+        "name": "Marquis",
+        "set": "Allies",
+        "text": "+1 Buy\n+1 Card per card in your hand. Discard down to 10 cards in hand.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 4
+        },
+        "name": "Miser",
+        "set": "Adventures",
+        "text": "Choose one: Put a Copper from your hand onto your Tavern mat; or +$1 per Copper on your Tavern mat.",
+        "types": [
+          "Action"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Old Witch",
+        "set": "Renaissance",
+        "text": "+3 Cards\nEach other player gains a Curse and may trash a Curse from their hand.",
+        "types": [
+          "Action",
+          "Attack"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Pillage",
+        "set": "Dark Ages",
+        "text": "Trash this. If you did, gain 2 Spoils, and each other player with 5 or more cards in hand reveals their hand and discards a card that you choose.",
+        "types": [
+          "Action",
+          "Attack"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Spoils",
+        "set": "Dark Ages",
+        "text": "$3\nWhen you play this, return it to the Spoils pile.\n(This is not in the Supply.)",
+        "types": [
+          "Treasure"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 5
+        },
+        "name": "Tea House",
+        "set": "Rising Sun",
+        "text": "+1 Sun\n+1 Card\n+1 Action\n+$2",
+        "types": [
+          "Action",
+          "Omen"
+        ]
+      },
+      {
+        "cost": {
+          "coins": 0
+        },
+        "name": "Tower",
+        "set": "Empires",
+        "text": "When scoring, 1 VP per non-Victory card you have from an empty Supply pile.",
+        "types": [
+          "Landmark"
+        ]
+      }
+    ],
+    "log": [
+      {
+        "seq": 0,
+        "text": "game 186559424",
+        "type": "official-game-meta-info"
+      },
+      {
+        "card": "Forest Dwellers",
+        "player": 0,
+        "seq": 1,
+        "text": "AstraDominion gets +1 Favor. (Forest Dwellers)",
+        "type": "official-gets-favor-from"
+      },
+      {
+        "card": "Forest Dwellers",
+        "player": 1,
+        "seq": 2,
+        "text": "ray999 gets +1 Favor. (Forest Dwellers)",
+        "type": "official-gets-favor-from"
+      },
+      {
+        "player": 0,
+        "seq": 3,
+        "text": "AstraDominion starts with 3 Estate.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 0,
+        "seq": 4,
+        "text": "AstraDominion starts with 7 Copper.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 1,
+        "seq": 5,
+        "text": "ray999 starts with 3 Estate.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 1,
+        "seq": 6,
+        "text": "ray999 starts with 7 Copper.",
+        "type": "official-starts-with"
+      },
+      {
+        "player": 0,
+        "seq": 7,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 8,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 9,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 10,
+        "text": "ray999 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 11,
+        "text": "AstraDominion draws 2 Copper, 3 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 12,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 13,
+        "text": "AstraDominion starts turn 1",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 14,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 15,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 16,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 17,
+        "text": "AstraDominion draws 5 Copper.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 18,
+        "text": "ray999 starts turn 1",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 19,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 20,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 21,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 22,
+        "text": "ray999 plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 23,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 24,
+        "text": "ray999 buys and gains 1 Magpie.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 25,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 26,
+        "text": "AstraDominion starts turn 2",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 27,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 28,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 29,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 30,
+        "text": "AstraDominion plays 5 Copper. (+$5)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "card": "Tea House",
+        "player": 0,
+        "seq": 31,
+        "text": "AstraDominion buys and gains 1 Tea House.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 32,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 33,
+        "text": "AstraDominion draws 3 Copper, 2 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 34,
+        "text": "ray999 starts turn 2",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 35,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 36,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 37,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 38,
+        "text": "ray999 plays 3 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 39,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Silver",
+        "player": 1,
+        "seq": 40,
+        "text": "ray999 buys and gains 1 Silver.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 41,
+        "text": "ray999 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 42,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 43,
+        "text": "AstraDominion starts turn 3",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 44,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 45,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 46,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 47,
+        "text": "AstraDominion plays 3 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "card": "Silver",
+        "player": 0,
+        "seq": 48,
+        "text": "AstraDominion buys and gains 1 Silver.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 49,
+        "text": "AstraDominion draws 3 Copper, 1 Estate, 1 Tea House.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 50,
+        "text": "ray999 starts turn 3",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 51,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 52,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Forest Dwellers",
+        "player": 1,
+        "seq": 53,
+        "text": "ray999 spends 1 Favor.",
+        "type": "official-spends-favor"
+      },
+      {
+        "player": 1,
+        "seq": 54,
+        "text": "ray999 looks at 3 card.",
+        "type": "official-look-at"
+      },
+      {
+        "player": 1,
+        "seq": 55,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 56,
+        "text": "ray999 discards 2 card, 1 Copper.",
+        "type": "official-discard"
+      },
+      {
+        "player": 1,
+        "seq": 57,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 58,
+        "text": "ray999 plays 1 Silver, 2 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 59,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Broker",
+        "player": 1,
+        "seq": 60,
+        "text": "ray999 buys and gains 1 Broker.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 61,
+        "text": "ray999 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 62,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 63,
+        "text": "AstraDominion starts turn 4",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 64,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 65,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Tea House",
+        "player": 0,
+        "seq": 66,
+        "text": "AstraDominion plays 1 Tea House.",
+        "type": "official-play"
+      },
+      {
+        "card": "Copper",
+        "player": 0,
+        "seq": 67,
+        "text": "AstraDominion draws 1 Copper.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 68,
+        "text": "AstraDominion gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "player": 0,
+        "seq": 69,
+        "text": "AstraDominion gets +$2.",
+        "type": "official-gets-coins"
+      },
+      {
+        "player": 0,
+        "seq": 70,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 71,
+        "text": "AstraDominion plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "card": "Marquis",
+        "player": 0,
+        "seq": 72,
+        "text": "AstraDominion buys and gains 1 Marquis.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 73,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 74,
+        "text": "AstraDominion draws 3 Copper, 1 Silver, 1 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 75,
+        "text": "ray999 starts turn 4",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 76,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 77,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 78,
+        "text": "ray999 plays 1 Magpie.",
+        "type": "official-play"
+      },
+      {
+        "card": "card",
+        "player": 1,
+        "seq": 79,
+        "text": "ray999 draws 1 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 80,
+        "text": "ray999 gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "card": "Estate",
+        "player": 1,
+        "seq": 81,
+        "text": "ray999 reveals 1 Estate.",
+        "type": "official-reveal"
+      },
+      {
+        "card": "Estate",
+        "player": 1,
+        "seq": 82,
+        "text": "ray999 puts 1 Estate back onto their deck.",
+        "type": "official-back-on-deck"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 83,
+        "text": "ray999 gains 1 Magpie.",
+        "type": "official-gain"
+      },
+      {
+        "player": 1,
+        "seq": 84,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 85,
+        "text": "ray999 plays 4 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 86,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 87,
+        "text": "ray999 buys and gains 1 Magpie.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 88,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 89,
+        "text": "AstraDominion starts turn 5",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 90,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 91,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Forest Dwellers",
+        "player": 0,
+        "seq": 92,
+        "text": "AstraDominion spends 1 Favor.",
+        "type": "official-spends-favor"
+      },
+      {
+        "player": 0,
+        "seq": 93,
+        "text": "AstraDominion looks at 1 Copper, 1 Estate, 1 Tea House.",
+        "type": "official-look-at"
+      },
+      {
+        "player": 0,
+        "seq": 94,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 95,
+        "text": "AstraDominion discards 1 Copper, 1 Estate.",
+        "type": "official-discard"
+      },
+      {
+        "player": 0,
+        "seq": 96,
+        "text": "AstraDominion topdecks 1 Tea House with Forest Dwellers.",
+        "type": "official-topdeck-with"
+      },
+      {
+        "player": 0,
+        "seq": 97,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 98,
+        "text": "AstraDominion plays 1 Silver, 2 Copper. (+$4)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "card": "Magpie",
+        "player": 0,
+        "seq": 99,
+        "text": "AstraDominion buys and gains 1 Magpie.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 100,
+        "text": "AstraDominion draws 3 Copper, 1 Marquis, 1 Tea House.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 101,
+        "text": "ray999 starts turn 5",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 102,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 103,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Broker",
+        "player": 1,
+        "seq": 104,
+        "text": "ray999 plays 1 Broker.",
+        "type": "official-play"
+      },
+      {
+        "player": 1,
+        "seq": 105,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Estate",
+        "player": 1,
+        "seq": 106,
+        "text": "ray999 trashes 1 Estate.",
+        "type": "official-trash"
+      },
+      {
+        "player": 1,
+        "seq": 107,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 108,
+        "text": "ray999 gets +$2.",
+        "type": "official-gets-coins"
+      },
+      {
+        "player": 1,
+        "seq": 109,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 110,
+        "text": "ray999 plays 1 Silver, 1 Copper. (+$3)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 111,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Tea House",
+        "player": 1,
+        "seq": 112,
+        "text": "ray999 buys and gains 1 Tea House.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 113,
+        "text": "ray999 shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 1,
+        "seq": 114,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 115,
+        "text": "AstraDominion starts turn 6",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 116,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 117,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Tea House",
+        "player": 0,
+        "seq": 118,
+        "text": "AstraDominion plays 1 Tea House.",
+        "type": "official-play"
+      },
+      {
+        "card": "Estate",
+        "player": 0,
+        "seq": 119,
+        "text": "AstraDominion draws 1 Estate.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 120,
+        "text": "AstraDominion gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "player": 0,
+        "seq": 121,
+        "text": "AstraDominion gets +$2.",
+        "type": "official-gets-coins"
+      },
+      {
+        "player": 0,
+        "seq": 122,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Marquis",
+        "player": 0,
+        "seq": 123,
+        "text": "AstraDominion plays 1 Marquis.",
+        "type": "official-play"
+      },
+      {
+        "player": 0,
+        "seq": 124,
+        "text": "AstraDominion gets +1 Buy.",
+        "type": "official-gets-buy"
+      },
+      {
+        "player": 0,
+        "seq": 125,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 126,
+        "text": "AstraDominion draws 1 Copper, 2 Estate, 1 Magpie.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 127,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 128,
+        "text": "AstraDominion plays 2 Copper. (+$2)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "card": "Magpie",
+        "player": 0,
+        "seq": 129,
+        "text": "AstraDominion buys and gains 1 Magpie.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 0,
+        "seq": 130,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "player": 0,
+        "seq": 131,
+        "text": "AstraDominion shuffles their deck.",
+        "type": "official-shuffles"
+      },
+      {
+        "player": 0,
+        "seq": 132,
+        "text": "AstraDominion draws 3 Copper, 1 Silver, 1 Magpie.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 133,
+        "text": "ray999 starts turn 6",
+        "type": "turn-start"
+      },
+      {
+        "player": 1,
+        "seq": 134,
+        "text": "ray999 starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 1,
+        "seq": 135,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 136,
+        "text": "ray999 plays 1 Magpie.",
+        "type": "official-play"
+      },
+      {
+        "card": "card",
+        "player": 1,
+        "seq": 137,
+        "text": "ray999 draws 1 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 1,
+        "seq": 138,
+        "text": "ray999 gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "card": "Tea House",
+        "player": 1,
+        "seq": 139,
+        "text": "ray999 reveals 1 Tea House.",
+        "type": "official-reveal"
+      },
+      {
+        "card": "Tea House",
+        "player": 1,
+        "seq": 140,
+        "text": "ray999 puts 1 Tea House back onto their deck.",
+        "type": "official-back-on-deck"
+      },
+      {
+        "card": "Magpie",
+        "player": 1,
+        "seq": 141,
+        "text": "ray999 gains 1 Magpie.",
+        "type": "official-gain"
+      },
+      {
+        "player": 1,
+        "seq": 142,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "player": 1,
+        "seq": 143,
+        "text": "ray999 plays 5 Copper. (+$5)",
+        "type": "official-play-treasures-for"
+      },
+      {
+        "player": 1,
+        "seq": 144,
+        "text": "ray999 answered",
+        "type": "decision"
+      },
+      {
+        "card": "Tea House",
+        "player": 1,
+        "seq": 145,
+        "text": "ray999 buys and gains 1 Tea House.",
+        "type": "official-buy-and-gain"
+      },
+      {
+        "player": 1,
+        "seq": 146,
+        "text": "ray999 draws 5 card.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 147,
+        "text": "AstraDominion starts turn 7",
+        "type": "turn-start"
+      },
+      {
+        "player": 0,
+        "seq": 148,
+        "text": "AstraDominion starts their turn.",
+        "type": "official-starts-turn"
+      },
+      {
+        "player": 0,
+        "seq": 149,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Magpie",
+        "player": 0,
+        "seq": 150,
+        "text": "AstraDominion plays 1 Magpie.",
+        "type": "official-play"
+      },
+      {
+        "card": "Tea House",
+        "player": 0,
+        "seq": 151,
+        "text": "AstraDominion draws 1 Tea House.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 152,
+        "text": "AstraDominion gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "card": "Copper",
+        "player": 0,
+        "seq": 153,
+        "text": "AstraDominion reveals 1 Copper.",
+        "type": "official-reveal"
+      },
+      {
+        "card": "Copper",
+        "player": 0,
+        "seq": 154,
+        "text": "AstraDominion puts 1 Copper into their hand.",
+        "type": "official-put-in-hand"
+      },
+      {
+        "player": 0,
+        "seq": 155,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Tea House",
+        "player": 0,
+        "seq": 156,
+        "text": "AstraDominion plays 1 Tea House.",
+        "type": "official-play"
+      },
+      {
+        "card": "Marquis",
+        "player": 0,
+        "seq": 157,
+        "text": "AstraDominion draws 1 Marquis.",
+        "type": "official-draw"
+      },
+      {
+        "player": 0,
+        "seq": 158,
+        "text": "AstraDominion gets +1 Action.",
+        "type": "official-gets-action"
+      },
+      {
+        "player": 0,
+        "seq": 159,
+        "text": "AstraDominion gets +$2.",
+        "type": "official-gets-coins"
+      },
+      {
+        "player": 0,
+        "seq": 160,
+        "text": "AstraDominion answered",
+        "type": "decision"
+      },
+      {
+        "card": "Marquis",
+        "player": 0,
+        "seq": 161,
+        "text": "AstraDominion plays 1 Marquis.",
+        "type": "official-play"
+      },
+      {
+        "player": 0,
+        "seq": 162,
+        "text": "AstraDominion gets +1 Buy.",
+        "type": "official-gets-buy"
+      },
+      {
+        "player": 0,
+        "seq": 163,
+        "text": "AstraDominion draws 3 Copper, 2 Estate.",
+        "type": "official-draw"
+      }
+    ],
+    "card_ratings": "| Card | Rating | Rank | Kind | Edition |\n| --- | ---: | ---: | --- | --- |\n| Tea House | 0.5 | 207/488 | kingdom | current |\n| Cartographer | -3.4 | 455/488 | kingdom | current |\n| Pillage | -5.3 | 485/488 | kingdom | current |\n| Broker | 0.4 | 217/488 | kingdom | current |\n| Magpie | 4.0 | 29/488 | kingdom | current |\n| Baron | -3.1 | 447/488 | kingdom | current |\n| Miser | -4.4 | 480/488 | kingdom | current |\n| Old Witch | 3.4 | 46/488 | kingdom | current |\n| Marquis | 1.3 | 156/488 | kingdom | current |\n| Laboratory | 1.6 | 140/488 | kingdom | current |\n| Tower | 0.7 | 7/21 | landmark | current |\n| Fleet | -1.4 | 72/99 | event-project | current |\n| Forest Dwellers | -0.5 | 12/23 | ally | current |\n| Kind Emperor | 1.4 | 2/15 | prophecy | current |",
+    "analyst_notes": [
+      "Opening analyst (initial kingdom): Build a non-terminal engine (Tea House, Laboratory, Magpie) into Kind Emperor; it outscores money. On 4/3, open Magpie/Silver over Broker/Silver for no terminal collision and Tower VP (add Broker earlier if opponent opens Old Witch). On 5/2, open Tea House/pass over Old Witch/pass for reliable $5 reshuffles. Add Broker to thin and fuel Forest Dwellers, plus Marquis for +Buy. Track Suns—never leave 1 Sun for the opponent; claim the 5th Sun yourself. Buy Fleet before the endgame, and count Tower VP and 3-pile threats (Magpie, Tea House, Lab) before emptying piles."
+    ]
+  }
+}

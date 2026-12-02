@@ -1,0 +1,269 @@
+{
+  "schema": "decision-bench@1",
+  "id": "arena-2026-11-30-aristocrat-t12-action-cap",
+  "title": "Turn 12 Buy #2 ($4, 2 Buys, 7 Aristocrats, 5 Bridges, 0 Golems): Buy Potion over 2nd Gear",
+  "domain": "dominion",
+  "created_at": "2026-12-01T23:33:35Z",
+  "tags": [
+    "action-cap",
+    "aristocrat",
+    "terminal-overload",
+    "neon-blunder"
+  ],
+  "target": {
+    "decision_id": "online:186569199:214352254176391:950:142",
+    "prompt": "You may buy cards",
+    "kind": "cards",
+    "min": 0,
+    "max": 1,
+    "ordered": false,
+    "nameAny": false,
+    "options": [
+      {
+        "action": "buy",
+        "card": "Curse",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 0,
+        "label": "Buy Curse",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Copper",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 1,
+        "label": "Buy Copper",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Silver",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 2,
+        "label": "Buy Silver",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Estate",
+        "cost": {
+          "coins": 1
+        },
+        "group": 0,
+        "index": 3,
+        "label": "Buy Estate",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Duchy",
+        "cost": {
+          "coins": 4
+        },
+        "group": 0,
+        "index": 4,
+        "label": "Buy Duchy",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Bridge",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 5,
+        "label": "Buy Bridge",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Potion",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 6,
+        "label": "Buy Potion",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Survivors",
+        "cost": {
+          "coins": 0
+        },
+        "group": 0,
+        "index": 7,
+        "label": "Buy Survivors",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Death Cart",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 8,
+        "label": "Buy Death Cart",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Amulet",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 9,
+        "label": "Buy Amulet",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Gear",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 10,
+        "label": "Buy Gear",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Chariot Race",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 11,
+        "label": "Buy Chariot Race",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Druid",
+        "cost": {
+          "coins": 1
+        },
+        "group": 0,
+        "index": 12,
+        "label": "Buy Druid",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Goatherd",
+        "cost": {
+          "coins": 2
+        },
+        "group": 0,
+        "index": 13,
+        "label": "Buy Goatherd",
+        "zone": "pile"
+      },
+      {
+        "action": "buy",
+        "card": "Abundance",
+        "cost": {
+          "coins": 3
+        },
+        "group": 0,
+        "index": 14,
+        "label": "Buy Abundance",
+        "zone": "pile"
+      },
+      {
+        "action": "end-phase",
+        "group": 0,
+        "index": 15,
+        "label": "End Buys"
+      }
+    ]
+  },
+  "rubric": {
+    "entries": [
+      {
+        "match": [
+          "Buy Potion"
+        ],
+        "tier": "best",
+        "score": 1.0
+      },
+      {
+        "match": [
+          "Buy Chariot Race"
+        ],
+        "tier": "acceptable",
+        "score": 0.5
+      },
+      {
+        "match": [
+          "Buy Gear",
+          "Buy Bridge",
+          "Buy Death Cart"
+        ],
+        "tier": "blunder",
+        "score": 0.0
+      }
+    ],
+    "default_score": 0.25,
+    "illegal_score": 0.0,
+    "notes": "Abundance is already spent; Astra has $4 and 2 Buys with 7 Aristocrats, 5 Bridges, 2 Druids, 1 Gear and 0 Potions/0 Golems. Without Golem or external +Actions, playing Aristocrats #1->#2->#3->#4 ends at 0 Actions and can never reach #5 or play more than 2 terminals. Buying a 2nd Gear (or another Bridge/Death Cart) adds another terminal to an Action-locked deck while opponent snowballs Golem + 3 Chariot Races. Buying Potion unlocks Golem, the only way to break the Aristocrat #4 Action cap."
+  },
+  "metadata": {
+    "game_id": "dominion.games:186569199",
+    "kingdom": [
+      "Druid",
+      "Goatherd",
+      "Aristocrat",
+      "Abundance",
+      "Bridge",
+      "Golem",
+      "Chariot Race",
+      "Amulet",
+      "Gear",
+      "Death Cart"
+    ],
+    "landscapes": [
+      "Way of the Squirrel"
+    ],
+    "turn": 12,
+    "decision_seq": 61,
+    "source_playbook": {
+      "digest": "74c98e6c5682df56337a646f8d1f2eeb929cffdabd5618335db322295872c1dd",
+      "path": "/nix/store/y2nv2shjsmw62l8wyhjzrnfws19sly4k-source"
+    },
+    "source_runner": "antigravity"
+  },
+  "observed": {
+    "tool": "step",
+    "arguments": {
+      "decision": "online:186569199:214352254176391:950:142",
+      "expect": [
+        "Buy Gear"
+      ],
+      "indices": [
+        10
+      ],
+      "why": "Second Gear increases draw and set-aside reliability so we draw all 7 Aristocrats and 5 Bridges every turn."
+    },
+    "canonical": "Buy Gear",
+    "rationale": "Second Gear increases draw and set-aside reliability so we draw all 7 Aristocrats and 5 Bridges every turn.",
+    "model": "gemini-4-neon-high",
+    "harness": "Antigravity",
+    "agent_name": "Neon High",
+    "source_archive": "1796067174703-476a82e0cb85af21"
+  }
+}
